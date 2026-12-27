@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     groq_model: str = "openai/gpt-oss-20b"
 
     # Which chunks to search. An index is "how we cut the text" + "which model embedded it".
-    chunk_style: str = "fixed"
+    chunk_style: str = "para_label"
     embed_model: str = "qwen3-embedding:0.6b"
 
 

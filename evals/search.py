@@ -8,7 +8,7 @@ import statistics
 import sys
 import time
 
-from app.search import SearchConfig, search
+from app.search import SearchConfig, rules, search
 from evals.common import proves, questions
 from evals.setups import SETUPS
 
@@ -25,11 +25,13 @@ def score(cfg: SearchConfig, split: str = "dev", details: bool = False) -> dict:
         ranks = [next((i for i, c in enumerate(found, 1) if proves(c, e)), None) for e in q["evidence"]]
         first = min((r for r in ranks if r), default=None)
         proof = {e["rbi_id"] for e in q["evidence"]}
+        twins = {r["rbi_id"] for r in rules() if r["topic"] in {x["topic"] for x in rules() if x["rbi_id"] in proof}} - proof
         rows.append({
             "id": q["id"], "type": q["type"],
             "recall": sum(r is not None for r in ranks) / len(ranks),  # how much of the proof is in the results
             "mrr": 1 / first if first else 0,  # 1 when the proof is on top, 0.5 when second, ...
             "wrong_rule": q["type"] == "lookalike" and bool(found) and found[0]["rbi_id"] not in proof,
+            "mixed": q["type"] == "lookalike" and any(c["rbi_id"] in twins for c in found),
             "top": [f"{c['rbi_id']}/{','.join(c['paras'][:2])}" for c in found],
         })
     if details:
@@ -43,6 +45,7 @@ def score(cfg: SearchConfig, split: str = "dev", details: bool = False) -> dict:
         **{f"recall {t}": mean([r["recall"] for r in pick(t)]) for t in ("direct", "lookalike", "unclear")},
         "mrr": mean([r["mrr"] for r in rows]),
         "wrong rule on top": mean([r["wrong_rule"] for r in pick("lookalike")]),
+        "wrong rule in top 5": mean([r["mixed"] for r in pick("lookalike")]),
         "ms (median)": round(statistics.median(times)),
     }
 
