@@ -2,7 +2,7 @@
 
 Ask a question about RBI (Reserve Bank of India) rules in plain English. Get a short answer with the exact paragraph it came from, or an honest "I could not find this". The model runs on your own computer.
 
-**In progress.** Search, API and web page work. The answers of the two local models are not scored yet. See [PLAN.md](PLAN.md).
+**In progress.** Search, API, web page and Docker work with a real local model. Next: choose the model with a hand check, then a public demo. See [PLAN.md](PLAN.md).
 
 ## The interesting part
 
@@ -21,6 +21,17 @@ A simple RAG mixes them up. This one was measured and improved step by step:
 | + leave out lookalike rules | **95.3%** | **0%** |
 
 Measured on the 43 development questions that have an answer in the rules. The second column counts the 13 of them about lookalike rules. Hybrid search and a reranker were tested or calculated, and left out: [why](docs/phase-4-better-search.md).
+
+Then two local models answered the same 53 questions. **Neither gave a wrong amount or time limit.** When they fail, they ask back or refuse too often:
+
+| | Qwen 3.5 9B | Gemma 4 12B |
+| --- | --- | --- |
+| Correct answers | 82.1% | 87.2% |
+| Cites the paragraph with the proof | 100% | 100% |
+| Refuses when the rules have no answer | 80% | 90% |
+| Waiting time, compared with Qwen | 1x | 1.4x |
+
+Judged by the other model, and not yet checked by a person. The gap in correct answers is two questions of 39. [Details and limits](docs/phase-5-trusted-answers.md).
 
 ## How it works
 

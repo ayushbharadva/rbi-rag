@@ -21,6 +21,8 @@ Each story has the same shape:
 | How do you know your tests are good? | 6: 100 percent was a warning |
 | How do you handle "I do not know"? | 7: The limit that could not work |
 | A bug that your tests did not find? | 8: The fix that passed its test and did not work |
+| How do you compare two models fairly? | 11: One prompt, two directions |
+| How do you know your measurement is right? | 12: The clock that counted twice |
 | Tell me about moving from a mock to the real thing | 10: Right answers in the bin |
 | Did you decide not to build something? | 9: The reranker we did not add |
 
@@ -107,3 +109,19 @@ Each story has the same shape:
 - **Fix:** the code now accepts the word with a line break, a dash or a colon after it. We did not make the prompt stricter: a small difference in form is easy for code and hard for a small model. The real Qwen format is now a test.
 - **Result:** the same questions pass, with checked citations.
 - **Say it in 30 seconds:** "With my mock model everything worked. With the real one, three of four answers were thrown away. The model was right, my parser was too strict, and my own prompt had taught it the format I rejected. A mock only behaves the way you imagine. Now I look at raw model output before I blame the model."
+
+## Story 11: One prompt, two directions
+
+- **Problem:** Qwen asked back when it should refuse. For "How much tax is deducted on fixed deposit interest?" it offered to talk about credit cards. It refused correctly in only 40% of the cases.
+- **Fix:** the prompt now says exactly when to refuse, answer or ask back. Qwen's correct refusals went from 40% to 80%.
+- **The catch:** we had changed the prompt after reading Qwen's mistakes, so a comparison with Gemma would favour Qwen. We ran Gemma with both prompts.
+- **Result:** the same change pushed the models in opposite directions. Qwen became more careful. Gemma had been too careful, and its correct answers rose from 71.8% to 87.2%. With the first prompt Qwen looks better, with the final one Gemma has two more correct answers of 39, which is too close to call.
+- **Say it in 30 seconds:** "I improved the prompt by looking at one model's errors, and then noticed that this makes the comparison unfair. So I ran both models with both prompts. The ranking changed with the prompt. A model comparison is really a comparison of model plus prompt, and with 39 questions a gap of two is noise."
+
+## Story 12: The clock that counted twice
+
+- **Problem:** the report said a typical answer takes 12.7 seconds. On the page we had just seen about 7.
+- **How we found it:** two numbers for the same thing did not agree, so we looked at each step before trying to make anything faster.
+- **Cause:** "time to write" starts after the search, so it already contains "time to first word". The report added both.
+- **Fix:** count it once, with a test. The real number was 7.6 seconds.
+- **Say it in 30 seconds:** "My report said 12.7 seconds, my eyes said 7. Before optimising I checked the measurement, and one step was counted twice. Check the clock before you make the code faster."

@@ -1,0 +1,1121 @@
+{
+ "direct-01": {
+  "status": "answer",
+  "text": "For a UPI transfer where the account is debited but the beneficiary account is not credited, the Beneficiary bank must perform an auto-reversal (R) latest on T + 1 day [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 2,
+   "search": 184,
+   "first_word": 21132,
+   "write": 24725,
+   "check": 20
+  },
+  "tokens_in": 1633,
+  "tokens_out": 44,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Digital Payments Customer Protection Directions for All payment system participants, para 4\nImmediate Payment System (IMPS): Description of the incident: Account debited but the beneficiary account is not credited.; Framework for auto-reversal and compensation - Timeline for auto-reversal: If unable to credit to beneficiary account, auto reversal (R) by the Beneficiary bank latest on T + 1 day.; Framework for auto-reversal and compensation - Compensation payable: ₹100/- per day if delay is beyond T + 1 day.\nUnified Payments Interface (UPI): Description of the incident: Account debited but the beneficiary account is not credited (transfer of funds).; Framework for auto-reversal and compensation - Timeline for auto-reversal: If unable to credit the beneficiary account, auto reversal (R) by the Beneficiary bank latest on T + 1 day.; Framework for auto-reversal and compensation - Compensation payable: ₹100/- per day if delay is beyond T + 1 day.\nUnified Payments Interface (UPI): Description of the incident: Account debited but transaction confirmation not received at merchant location (payment to merchant).; Framework for auto-reversal and compensation - Timeline for auto-reversal: Auto-reversal within T + 5 days.; Framework for auto-reversal and compensation - Compensation payable: ₹100/- per day if delay is beyond T + 5 days."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-02": {
+  "status": "answer",
+  "text": "For Automated Teller Machines (ATMs) where the account is debited but cash is not dispensed, the compensation is ₹100/- per day of delay beyond T + 5 days [2].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 769,
+   "first_word": 28282,
+   "write": 31994,
+   "check": 16
+  },
+  "tokens_in": 1616,
+  "tokens_out": 43,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Digital Payments Customer Protection Directions for All payment system participants, para 4\nb) the banks and other operators / system participants shall endeavour towards quicker resolution of such failed transactions.\n4.8. Wherever financial compensation is involved, the same shall be effected to the customer’s account suo moto, without waiting for a complaint or claim from the customer.\n4.9. Customers who do not get the benefit of redress of the failure as defined in the TAT, can register a complaint with the Reserve Bank – Integrated Ombudsman Scheme, 2026 (as amended from time to time).\nTable 1: Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions using authorised Payment Systems\nAutomated Teller Machines (ATMs) including Micro-ATMs: Description of the incident: Customer’s account debited but cash not dispensed.; Framework for auto-reversal and compensation - Timeline for auto-reversal: Pro-active reversal (R) of failed transaction within a maximum of T + 5 days.; Framework for auto-reversal and compensation - Compensation payable: ₹100/- per day of delay beyond T + 5 days, to the credit of the account holder."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-04": {
+  "status": "answer",
+  "text": "The maximum Merchant Discount Rate (MDR) for small merchants (turnover up to ₹20 lakh) using physical POS infrastructure is not exceeding 0.40% (MDR cap of ₹200 per transaction) [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 1,
+   "search": 1137,
+   "first_word": 13197,
+   "write": 17022,
+   "check": 5
+  },
+  "tokens_in": 1052,
+  "tokens_out": 51,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Card Transaction Directions for All payment system participants, para O\nMerchant Discount Rate (MDR) for Debit Card Transactions\nMDR for debit cards has been rationalised based on Categorisation of merchants on the basis of turnover, adoption of a differentiated MDR for QR-code based transactions and specifying a ceiling on the maximum permissible MDR for both ‘card present’ and ‘card not present’ transactions. The maximum MDR for debit card transactions shall be as under:\nMerchant Category: Small merchants (with turnover upto ₹20 lakh during the previous financial year); Merchant Discount Rate (MDR) for debit card transactions (as a % of transaction value) - Physical POS infrastructure including online card transactions: Not exceeding 0.40% (MDR cap of ₹200 per transaction); Merchant Discount Rate (MDR) for debit card transactions (as a % of transaction value) - QR code-based card acceptance infrastructure: Not exceeding 0.30% (MDR cap of ₹200 per transaction)\nMerchant Category: Other merchants (with turnover above ₹20 lakh during the previous financial year); Merchant Discount Rate (MDR) for debit card transactions (as a % of transaction value) - Physical POS infrastructure including online card transactions: Not exceeding 0.90% (MDR cap of ₹1000 per transaction); Merchant Discount Rate (MDR) for debit card transactions (as a % of transaction value) - QR code-based card acceptance infrastructure: Not exceeding 0.80% (MDR cap of ₹1000 per transaction)"
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-05": {
+  "status": "answer",
+  "text": "For all recurring transactions, transactions above ₹15,000/- per transaction shall be subject to AFA. This rule applies to all payment system participants [4].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 1982,
+   "first_word": 11183,
+   "write": 14859,
+   "check": 3
+  },
+  "tokens_in": 711,
+  "tokens_out": 37,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI E-mandate Framework for All payment system participants, para 8\nTransaction limits and velocity check\n(a) All recurring transactions may be authorised without AFA up to ₹15,000/- per transaction. Transactions above this amount shall be subject to AFA.\n(b) Payment of insurance premiums, subscription to mutual funds, and credit card bill payments may be made without AFA up to ₹1,00,000/- per transaction."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-07": {
+  "status": "answer",
+  "text": "An issuer must send a pre-transaction notification to the customer at least 24 hours prior to the actual charge or debit [1]. This rule applies to all payment system participants, except for e-mandates registered to auto-replenish balances of FASTag and National Common Mobility Card (NCMC) [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 1,
+   "search": 1840,
+   "first_word": 23345,
+   "write": 31055,
+   "check": 25
+  },
+  "tokens_in": 1528,
+  "tokens_out": 67,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI E-mandate Framework for All payment system participants, para 6\nPre-transaction Notification\n(a) An issuer shall send a pre-transaction notification to the customer, at least 24 hours prior to the actual charge / debit.\n(b) The pre-transaction notification shall, at the minimum, inform the customer about the merchant’s name, transaction amount, date / time of debit, reference number of e-mandate, reason for debit, i.e., e-mandate registered by the customer.\n(c) The issuer shall provider a customer with a facility to opt-out of any particular transaction or the e-mandate. Any such opt-out shall be validated by the issuer using AFA. An intimation to this effect shall be sent to the customer.\n(d) Pre-transaction notification is not required for e-mandates registered to auto-replenish balances of FASTag, and National Common Mobility Card (NCMC)."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-08": {
+  "status": "answer",
+  "text": "All digital payment transactions shall be authenticated by at least two distinct factors of authentication, unless exempted [1]. All digital payment transactions in India are required to meet the norm of two factors of authentication [2].",
+  "problems": [],
+  "ms": {
+   "rewrite": 10,
+   "search": 1297,
+   "first_word": 24070,
+   "write": 27007,
+   "check": 10
+  },
+  "tokens_in": 1207,
+  "tokens_out": 42,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Authentication Directions for All payment system participants, para 6\nPrinciples for authentication of digital payment transactions\nThe technology and process deployed for authenticating a payment instruction by the Payment System Provider / Payment System Participant(s) shall comply with the following principles:\na. Minimum two factors of authentication\nAll digital payment transactions shall be authenticated by at least two distinct factors of authentication as defined in paragraph-5(f), unless exempted. The list of exemptions which are currently in force are listed in Annexure-1.\nNote - Issuers may, at their discretion, offer a choice of authentication factors to their customers in compliance with these directions.\nb. At least one of the factors to be dynamic\nIt shall be ensured that for digital payment transactions, other than card present transactions, at least one of the factors of authentication is dynamically created or proven, i.e., the proof of possession of the factor, being sent as part of the transaction, is unique to that transaction.\nc. Robust\nThe factor of authentication shall be such that compromise of one factor does not affect reliability of the other.",
+   "RBI Authentication Directions for All payment system participants, para 1\nIntroduction\nAll digital payment transactions in India are required to meet the norm of two factors of authentication. While no specific factor was mandated for authentication, the digital payments ecosystem has primarily adopted SMS-based One Time Password (OTP) as the additional factor.\nAs announced in Statement on Developmental and Regulatory Policies dated February 08, 2024, in order to enable the payments ecosystem to leverage the technological advancements for implementing alternative authentication mechanisms, it has been decided to publish Reserve Bank of India (Authentication mechanisms for digital payment transactions) Directions, 2025 (hereinafter referred to as “Directions”). The directions provide the broad principles which shall be complied with by all the participants in the payment chain, while using a form of authentication.\nWhile these directions are applicable only to domestic transactions, in order to provide a similar level of safety for online international transactions undertaken using cards issued in India, the directions also incorporate necessary instructions for specific cross-border card transactions, in line with the Statement on Developmental and Regulatory Policies dated February 07, 2025.\nThese directions are issued under Section 18 read with Section 10(2) of the Payment and Settlement Systems (PSS) Act, 2007 (Act 51 of 2007)."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-10": {
+  "status": "answer",
+  "text": "The maximum value per transaction for a PA-CB is ₹25 lakh. This rule applies to both inward and outward transactions processed by a Payment Aggregator - Cross Border. [2]",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 1528,
+   "first_word": 78332,
+   "write": 82009,
+   "check": 27
+  },
+  "tokens_in": 1783,
+  "tokens_out": 39,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Payment Aggregator Directions for Payment Aggregators, para 11\nSpecific Directions applicable to PA – CB\na. Funds related to inward and outward transactions as carried out by a PA-CB shall be kept separate. No co-mingling of funds or netting off for outward and inward transactions is permitted under any circumstance.\nb. For outward transactions, a PA - CB may directly on-board merchants located abroad or enter into agreement with e-commerce marketplaces or entities providing PA services abroad.\nc. Outward transactions can be carried out using any payment instrument provided by authorised payment systems in India, except small Prepaid Payment Instrument.\nd. A PA-CB shall not purchase foreign currency from, or sell it to, any entity other than an Authorised Dealer (AD). In respect of inward or outward transactions processed by a PA - CB, the maximum value per transaction shall be ₹25 lakh.\ne. AD-I banks maintaining Inward Collection Accounts (InCAs) / Outward Collection Accounts (OCAs), as defined in paragraph 16a. below of this MD, shall ensure that all requirements under FEMA are adhered to.\nf. AD-I Bank shall have automated processes to fetch the requisite information from a PA – CB.\ng. To establish the bonafides of a transaction, the payment transaction (outward / inward) shall be identified as a cross-border transaction. A Payment System Provider shall make provisions for implementation of the same from such timelines as specified by RBI."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-11": {
+  "status": "answer",
+  "text": "The escrow account of a payment aggregator shall not be operated for ‘Cash-on-Delivery’ transactions [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 4,
+   "search": 2656,
+   "first_word": 27413,
+   "write": 29379,
+   "check": 12
+  },
+  "tokens_in": 1665,
+  "tokens_out": 25,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Payment Aggregator Directions for Payment Aggregators, para 18\nGeneral directions on Escrow account of PA\na. PA shall submit the list of merchants onboarded by it to the bank where it is maintaining the escrow account and update the list prior to initiating settlement to these merchants. This list includes eligible third parties to which PA – O or PA - P would be settling funds on the instructions of the merchant as detailed in permitted debits in Table 1 above. The bank shall ensure that payments are made only to eligible merchants and for permissible debits or credits as defined under this MD. There shall be an exclusive clause in the agreement signed between the PA and the bank maintaining escrow account towards usage of balance in escrow account only as per the permissible debits or credits as mentioned in Table 1 above.\nb. The escrow account shall not be operated for ‘Cash-on-Delivery’ transactions.\nc. Funds for an outward transaction may be received in the escrow account of the PA (and then transferred to the OCA of PA – CB) or directly in OCA of the PA - CB. Onward transfer to the foreign merchants shall be carried out only by debit to the OCA.\nd. In case a PA-CB also engages in domestic PA activity, InCA and OCA shall be kept separate from the escrow account(s) opened for such domestic PA activity."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-13": {
+  "status": "answer",
+  "text": "All PPIs issued in the country must have a minimum validity period of one year from the date of the last loading or reloading in the PPI [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 2,
+   "search": 903,
+   "first_word": 31421,
+   "write": 32919,
+   "check": 3
+  },
+  "tokens_in": 2030,
+  "tokens_out": 32,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Prepaid Payment Instrument Directions for Prepaid Payment Instrument issuers, para 13\nValidity and redemption\n13.1 All PPIs issued in the country shall have a minimum validity period of one year from the date of last loading / reloading in the PPI. PPIs can be issued with a longer validity as well. In case of PPIs issued in the form of card (with validity period mentioned on the card), the customer shall have the option to seek replacement of the card.\n13.2 PPI issuer shall caution the PPI holder at reasonable intervals, during the 45 days’ period prior to expiry of the validity period of the PPI. The caution advice shall be sent by SMS / e-mail / any other means in the language preferred by the holder indicated at the time of issuance of the PPI.\n13.3 Non-bank PPI issuer cannot transfer the outstanding balance to its Profit & Loss account for at least three years from the expiry date of PPI. In case the PPI holder approaches the PPI issuer for refund of such amount, at any time after the expiry date of PPI, then the same shall be paid to the PPI holder in a bank account.\n13.4 Bank issuing PPIs shall be guided by the instructions on Depositor Education and Awareness Fund (DEA Fund) issued by Department of Banking Regulation, RBI, vide, circular DBOD.No.DEAF Cell.BC.101/30.01.002/2013-14 dated March 21, 2014, as amended from time to time."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-14": {
+  "status": "ask",
+  "text": "Does the fraud involve a third-party breach where the deficiency lies neither with the non-bank PPI issuer nor the customer, or is it a case of customer negligence such as sharing payment credentials?",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 485,
+   "first_word": 21469,
+   "write": 23770,
+   "check": 0
+  },
+  "tokens_in": 1348,
+  "tokens_out": 41,
+  "found": true,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "direct-16": {
+  "status": "answer",
+  "text": "A non-bank payment system operator must report unusual incidents, such as cyber-attacks, to the RBI within 6 hours of detection [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 271,
+   "first_word": 6331,
+   "write": 7594,
+   "check": 1
+  },
+  "tokens_in": 816,
+  "tokens_out": 32,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Cyber Resilience Directions for Non-bank Payment System Operators, para 22\nIncident Response\n(a) The PSO shall put in place a Board approved incident response mechanism, which shall include provisions to promptly notify its senior management, relevant employees and regulatory, supervisory and relevant public authorities, of cyber incidents.\n(b) Response strategies shall incorporate readiness to meet various incident scenarios based on situational awareness and potential impact, consistent communication and co-ordination with stakeholders.\n(c) Post-incident analysis, including forensic analysis (wherever necessary), shall be conducted to determine the impact and root cause of incidents. Adequate measures shall be taken to avoid recurrence of similar incidents.\n(d) Unusual incidents like cyber-attacks, outage of critical system / infrastructure, internal fraud, settlement delay, etc., shall be reported to RBI in the Incident Reporting Format ( Annex 1) within 6 hours of detection. Indicative list of types of incidents to be reported is in Annex 2. Any cyber security incident shall also be reported to CERT-In."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-17": {
+  "status": "answer",
+  "text": "There shall be a cooling period of minimum 12 hours before allowing any payment transaction through online modes or channels after a change in the registered mobile number or email ID linked to the payment instrument. This rule applies to Non-bank Payment System Operators (PSOs). [1]",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 157,
+   "first_word": 18402,
+   "write": 22040,
+   "check": 2
+  },
+  "tokens_in": 1659,
+  "tokens_out": 57,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Cyber Resilience Directions for Non-bank Payment System Operators, para 31\n(e) The PSO shall, where applicable, set down the maximum number of failed log-in or authentication attempts after which access to the mobile application is blocked. There shall be a secure procedure to re-activate the access to blocked product / service. The customer shall be notified for failed log-in or authentication attempts, immediately.\n(f) The PSO shall put in place a control mechanism, to identify any presence of remote access applications (to the extent possible) and prohibit access to the mobile payment application while the remote access is live.\n(g) Whenever there is a change in registered mobile number or email ID linked to the payment instrument there shall be a cooling period of minimum 12 hours before allowing any payment transaction through online modes / channels."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-19": {
+  "status": "answer",
+  "text": "A commercial bank shall not make payment of cheques, drafts, pay orders, or banker's cheques if the customer presents them beyond three months from the date of the instruments [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 229,
+   "first_word": 8571,
+   "write": 10112,
+   "check": 3
+  },
+  "tokens_in": 686,
+  "tokens_out": 39,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI KYC Directions for Commercial Banks, para 67\nPeriod for presenting payment instruments: The bank shall not make payment of cheques / drafts / pay orders/ banker’s cheques, if the customer presents them beyond the period of three months from the date of such instruments."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-20": {
+  "status": "answer",
+  "text": "The bank must take a decision promptly and, in any case, not later than seven calendar days from the date of receipt of the explanation [1]. This rule applies to commercial banks [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 272,
+   "first_word": 15328,
+   "write": 18613,
+   "check": 4
+  },
+  "tokens_in": 1383,
+  "tokens_out": 40,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI KYC Directions for Commercial Banks, para 68\n(3) Upon placing the debit hold, the bank shall promptly notify the account holder, if communicating through digital mode (if mobile number / email address is on record), otherwise by the End of Day (EOD) of the next working day. Such notification shall contain the reasons for placing the debit hold, the process for its removal, the concerned officer's contact details and seeking explanation / justification on the genuineness of transaction / account to be given by the customer, including documentation, if any, within seven calendar days' time from the date of debit hold.\n(4) The bank shall examine the explanation and documentation, if any, received from the account holder, and take a decision promptly and, in any case, not later than seven calendar days from the date of receipt of such explanation, by either (i) removing the debit hold on being satisfied with such explanation; or (ii) continuing the debit hold and reporting to the Jurisdictional Police Authority with reasons. Where bank has not received the explanation from the account holder, within seven calendar days from notifying the account holder, the bank shall continue the debit hold and report to the Jurisdictional Police Authority with reasons.\n(5) The bank shall promptly notify the account holder of the decision taken by it, i.e., removal of the debit hold, or the continuation of the same, if communicating through digital mode, otherwise by EOD of the next working day."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-22": {
+  "status": "answer",
+  "text": "The credit card-issuer must honor a request for closure within seven working days, provided all dues are paid [1]. If there are outstanding dues, the seven working days timeline starts after the cardholder clears the balance [3].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 328,
+   "first_word": 13348,
+   "write": 17669,
+   "check": 2
+  },
+  "tokens_in": 1207,
+  "tokens_out": 47,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Credit and Debit Card Directions for Commercial Banks, para 19\nE. Closure of Credit Card\nAny request for closure of a credit card shall be honoured within seven working days by the credit card-issuer, subject to payment of all dues by the cardholder. Subsequent to the closure of credit card, the cardholder shall be immediately notified about the closure through email, SMS, etc. Cardholders shall be provided option to submit request for closure of credit card account through multiple channels such as helpline, dedicated email-id, Interactive Voice Response (IVR), prominently visible link on the website, internet banking, mobile-app or any other mode. The card-issuer shall not insist on sending a closure request through post or any other means which may result in the delay of receipt of the request. Failure on the part of the card-issuers to complete the process of closure within seven working days shall result in a penalty of ₹500 per calendar day of delay payable to the cardholder, till the closure of the account provided there is no outstanding in the account.",
+   "RBI Credit and Debit Card Directions for Commercial Banks, para 19\nExplanation: In case payment towards dues is outstanding, the card-issuer shall provide details regarding such outstanding dues to the cardholder upon receipt of the closure request without waiting for completion of the billing cycle and accordingly advise him / her to make payment in order to complete the closure process. In such cases, the prescribed timeline of seven working days shall be calculated after excluding the number of days taken by the cardholder to clear the outstanding dues. The card-issuer shall also report to CICs suitably about the closure of the card account."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-23": {
+  "status": "answer",
+  "text": "For commercial banks, accounts opened using OTP based e-KYC in non-face-to-face mode are not allowed to operate for more than one year unless the bank carries out identification as per specific paragraphs [2]. If the bank fails to complete the CDD procedure within a year, it must close deposit accounts immediately and allow no further debits on borrowal accounts [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 157,
+   "first_word": 21163,
+   "write": 26377,
+   "check": 13
+  },
+  "tokens_in": 1755,
+  "tokens_out": 80,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI KYC Directions for Commercial Banks, para 25\n(7) If the bank does not complete the CDD procedure as mentioned above within a year; (a) in respect of deposit accounts, the bank shall close the same immediately, and (b) in respect of borrowal accounts, the bank shall allow no further debits.\n(8) The bank shall obtain declaration from the customer to the effect that no other account has been opened nor will be opened using OTP based KYC in non-face-to-face mode with any other RE. Further, while uploading KYC information to CKYCR, bank shall clearly indicate that such accounts are opened using OTP based e-KYC and other REs shall not open accounts based on the KYC information of accounts opened with OTP based e-KYC procedure in non-face- to-face mode.\n(9) The bank shall have strict monitoring procedures including systems to generate alerts in case of any non-compliance / violation, to ensure compliance with the above-mentioned conditions.",
+   "RBI KYC Directions for Commercial Banks, para 25\nA. CDD Procedure in case of Individuals\nAccounts opened using Aadhaar OTP based e-KYC, in non-face-to-face mode, are subject to the following conditions:\n(1) The Customer shall give specific consent for the authentication through OTP.\n(2) As a risk-mitigating measure for such accounts, the bank shall ensure that it sends transaction alerts, OTP, etc., only to the mobile number of the customer registered with Aadhaar. The bank shall have a Board-approved policy delineating a robust process of due diligence for dealing with requests for change of mobile number in such accounts.\n(3) The aggregate balance of all the deposit accounts of the customer shall not exceed Rupees One Lakh. In case the balance exceeds the threshold, the bank shall cease the account’s operation, until it completes the CDD as mentioned at (6) below.\n(4) The aggregate of all credits in a financial year, in all the deposit accounts taken together, shall not exceed Rupees Two Lakh.\n(5) As regards borrowal accounts, the bank shall sanction only term loans. The aggregate amount of term loans sanctioned shall not exceed ₹60,000 in a year.\n(6) The bank shall not allow accounts, both deposit and borrowal, opened using OTP based e-KYC to operate for more than one year unless it carries out identification as per paragraph 23 or as per paragraphs 26 and 27 (V-CIP). If the bank uses Aadhaar details under paragraphs 26 and 27, it shall follow the process in its entirety, including fresh Aadhaar OTP authentication."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "direct-25": {
+  "status": "ask",
+  "text": "Does the question refer to a Prepaid Payment Instrument (PPI) issuer or a card-issuer?",
+  "problems": [],
+  "ms": {
+   "rewrite": 104,
+   "search": 1105,
+   "first_word": 15971,
+   "write": 16806,
+   "check": 0
+  },
+  "tokens_in": 1482,
+  "tokens_out": 21,
+  "found": true,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "direct-26": {
+  "status": "answer",
+  "text": "The sub-committee of the Board of a non-bank payment system operator must meet at least once every quarter [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 233,
+   "first_word": 7609,
+   "write": 8622,
+   "check": 1
+  },
+  "tokens_in": 792,
+  "tokens_out": 26,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Cyber Resilience Directions for Non-bank Payment System Operators, para 7\nThe Board of Directors (Board) of the PSO shall be responsible for ensuring adequate oversight over information security risks, including cyber risk and cyber resilience. However, primary oversight may be delegated to a sub-committee of the Board, headed by a member with experience in information / cyber security, which shall meet at least once every quarter."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-01": {
+  "status": "answer",
+  "text": "A bank is allowed to close reported fraud cases involving amounts up to ₹1 crore for limited statistical/reporting purposes [1]. This is permitted if staff accountability has been examined and specific conditions regarding the investigation or trial status are met [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 878,
+   "first_word": 6259,
+   "write": 8489,
+   "check": 45
+  },
+  "tokens_in": 958,
+  "tokens_out": 50,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Fraud Risk Directions for Commercial Banks, para 57\nD. Closure of Fraud Cases Reported\nThe bank is allowed, for limited statistical / reporting purposes, to close those reported fraud cases involving amount up to ₹1 crore, where examination of staff accountability and disciplinary action, if any, have been taken and\n(1) The investigation is going on or charge-sheet has not been filed in the Court by LEA for more than three years from the date of registration of First Information Report (FIR); or\n(2) The charge-sheet is filed by the LEAs in trial court and the trial in the court has not commenced or is pending before the court for more than three years from the date of registration of FIR."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-02": {
+  "status": "answer",
+  "text": "NBFCs are allowed to close reported fraud cases involving amounts up to ₹25 lakh for limited statistical/reporting purposes [1]. This is permitted where staff accountability has been examined and specific conditions regarding the investigation or trial status are met [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 247,
+   "first_word": 3700,
+   "write": 5621,
+   "check": 2
+  },
+  "tokens_in": 779,
+  "tokens_out": 51,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Fraud Risk Directions for NBFCs, para 51\nC. Closure of Fraud Cases Reported\nNBFCs are allowed, for limited statistical / reporting purposes, to close those reported fraud cases involving amount up to ₹25 lakh, where examination of staff accountability and disciplinary action, if any, have been taken and\n(1) The investigation is going on or charge-sheet has not been filed in the Court by LEA for more than three years from the date of registration of First Information Report (FIR); or\n(2) The charge-sheet is filed by the LEAs in trial court and the trial in the court has not commenced or is pending before the court for more than three years from the date of registration of FIR."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-04": {
+  "status": "answer",
+  "text": "Banks with a net worth of ₹100 crore and above are permitted to undertake credit card business with the approval of their Boards [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 126,
+   "first_word": 4621,
+   "write": 5629,
+   "check": 12
+  },
+  "tokens_in": 935,
+  "tokens_out": 31,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Credit and Debit Card Directions for Commercial Banks, para 7\nA. Eligibility\nBanks with net worth of ₹100 crore and above are permitted to undertake credit card business either independently or in tie-up arrangement with other card issuing banks / NBFCs with the approval of their Boards. Banks desirous of setting up separate subsidiaries for undertaking credit card business shall require prior approval of the Reserve Bank."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-05": {
+  "status": "answer",
+  "text": "The aggregate of all withdrawals and transfers in a month for a Small Account at a commercial bank does not exceed ₹10,000 [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 308,
+   "first_word": 10048,
+   "write": 11121,
+   "check": 1
+  },
+  "tokens_in": 1609,
+  "tokens_out": 32,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI KYC Directions for Commercial Banks, para 28\nA. CDD Procedure in case of Individuals\nNotwithstanding anything contained in paragraph 23 and as an alternative thereto, in case an individual who desires to open a bank account, the bank shall open a ‘Small Account’, which entails the following limitations:\n(1) the aggregate of all credits in a financial year does not exceed Rupees One Lakh;\n(2) the aggregate of all withdrawals and transfers in a month does not exceed ₹10,000; and\n(3) the balance at any point of time does not exceed ₹50,000.\nProvided that the bank shall not consider this limit on balance when making deposits through Government grants, welfare benefits and payment against procurements.\n(4) Further, small accounts are subject to the following conditions:\n(i) The bank shall obtain a self-attested photograph from the customer.\n(ii) The designated officer of the bank certifies under their signature that the person opening the account has affixed their signature or thumb impression in their presence.\nProvided that when the individual is a prisoner in a jail, they shall affix their signature or thumbprint in the presence of the officer-in-charge of the jail and the said officer shall certify the same under his signature. The account shall remain operational only if the prisoner annually submits the proof of address that the officer in-charge of the jail issues."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-07": {
+  "status": "answer",
+  "text": "The NBFC must carry out periodic updation of KYC for high-risk customers at least once in every two years from the date of opening of the account or the last KYC updation [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 184,
+   "first_word": 11234,
+   "write": 12774,
+   "check": 1
+  },
+  "tokens_in": 1505,
+  "tokens_out": 41,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI KYC Directions for NBFCs, para 42\nUpdation / Periodic Updation of KYC\n(1) The NBFC shall adopt a risk-based approach for periodic updation of KYC ensuring that it keeps the information or data collected under CDD is kept up-to-date and relevant, particularly where there is high risk. However, the NBFC shall carry out periodic updation at least once in every two years for high-risk customers, once in every eight years for medium risk customers and once in every 10 years for low-risk customers from the date of opening of the account / last KYC updation. The NBFC shall document its policy in this regard as part of the NBFC’s internal KYC policy duly approved by the Board of Directors of NBFC or any committee of the Board to which power has been delegated.\n(2) Notwithstanding the provisions given above, in respect of an individual customer who is categorised as low-risk, the NBFC shall allow all transactions and ensure the updation of KYC within one year of its falling due for KYC or up to June 30, 2026, whichever is later. The NBFC shall subject accounts of such customers to regular monitoring. This shall also apply to low-risk individual customers for whom periodic updation of KYC has already fallen due.\n(3) Individuals:"
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-08": {
+  "status": "answer",
+  "text": "For payments banks, the periodic updation of KYC for low-risk customers must be done once in every 10 years from the date of opening the account or the last KYC updation [1]. However, for low-risk individual customers, the bank must allow all transactions and ensure the updation of KYC within one year of its falling due or up to June 30, 2026, whichever is later [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 145,
+   "first_word": 9272,
+   "write": 12335,
+   "check": 0
+  },
+  "tokens_in": 1492,
+  "tokens_out": 92,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI KYC Directions for Payments Banks, para 42\nUpdation / Periodic Updation of KYC\n(1) The bank shall adopt a risk-based approach for periodic updation of KYC ensuring that it keeps the information or data collected under CDD is kept up-to-date and relevant, particularly where there is high risk. However, the bank shall carry out periodic updation at least once in every two years for high-risk customers, once in every eight years for medium risk customers and once in every 10 years for low-risk customers from the date of opening of the account / last KYC updation. The bank shall document its policy in this regard as part of the bank’s internal KYC policy duly approved by the Board of Directors of bank or any committee of the Board to which power has been delegated.\n(2) Notwithstanding the provisions given above, in respect of an individual customer who is categorised as low-risk, the bank shall allow all transactions and ensure the updation of KYC within one year of its falling due for KYC or up to June 30, 2026, whichever is later. The bank shall subject accounts of such customers to regular monitoring. This shall also apply to low-risk individual customers for whom periodic updation of KYC has already fallen due.\n(3) Individuals:"
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-10": {
+  "status": "answer",
+  "text": "The bank shall carry out periodic updation of KYC at least once in every two years for high-risk customers [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 97,
+   "first_word": 11125,
+   "write": 11873,
+   "check": 1
+  },
+  "tokens_in": 1683,
+  "tokens_out": 26,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI KYC Directions for Commercial Banks, para 42\nUpdation / Periodic Updation of KYC\n(1) The bank shall adopt a risk-based approach for periodic updation of KYC ensuring that it keeps the information or data collected under CDD is kept up-to-date and relevant, particularly where there is high risk. However, the bank shall carry out periodic updation at least once in every two years for high-risk customers, once in every eight years for medium risk customers and once in every 10 years for low-risk customers from the date of opening of the account / last KYC updation. The bank shall document its policy in this regard as part of the bank’s internal KYC policy duly approved by the Board of Directors of bank or any committee of the Board to which power has been delegated.\n(2) Notwithstanding the provisions given above, in respect of an individual customer who is categorised as low-risk, the bank shall allow all transactions and ensure the updation of KYC within one year of its falling due for KYC or up to June 30, 2026, whichever is later. The bank shall subject accounts of such customers to regular monitoring. This shall also apply to low-risk individual customers for whom periodic updation of KYC has already fallen due.\n(3) Individuals:"
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-11": {
+  "status": "answer",
+  "text": "An NBFC must report a cyber incident to the RBI within six hours of detection by the service provider [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 112,
+   "first_word": 3175,
+   "write": 3859,
+   "check": 0
+  },
+  "tokens_in": 660,
+  "tokens_out": 24,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Outsourcing Directions for NBFCs, para 61\nB. Authorisation, Accountability, and Oversight\nAn NBFC shall ensure that cyber incidents are reported to it by the service provider without undue delay, so that an incident is reported by the NBFC to the RBI within six hours of detection by the service provider."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-13": {
+  "status": "answer",
+  "text": "The card-issuer must provide an explanation and, where applicable, documentary evidence to the cardholder within a maximum period of 30 days from the date of complaint [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 78,
+   "first_word": 4526,
+   "write": 5851,
+   "check": 0
+  },
+  "tokens_in": 881,
+  "tokens_out": 37,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Credit Card Directions for NBFCs, para 25\nG. Billing\nCard-issuers shall ensure that wrong bills are not raised and issued to cardholders. In case, a cardholder protests any bill, the card-issuer shall provide explanation and, wherever applicable, documentary evidence shall be provided to the cardholder within a maximum period of 30 days from the date of complaint."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-14": {
+  "status": "answer",
+  "text": "The Applicable NBFC must report instances of robbery to the Fraud Monitoring Group, Department of Supervision, Central Office, Reserve Bank of India, immediately and not later than seven days from the occurrence [1]. Additionally, the NBFC must submit a quarterly Return (RBR) covering all such cases within 15 days from the end of the quarter [2].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 65,
+   "first_word": 3776,
+   "write": 6369,
+   "check": 36
+  },
+  "tokens_in": 737,
+  "tokens_out": 73,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Fraud Risk Directions for NBFCs, para 57\nThe Applicable NBFC shall report instances of theft, burglary, dacoity and robbery (including attempted cases), to Fraud Monitoring Group (FMG), Department of Supervision, Central Office, Reserve Bank of India, immediately (not later than seven days) from their occurrence, in the prescribed ‘Return on Bank Robberies, Dacoities, Thefts and Burglaries (RBR)’ format through e-mail ( fmgconbfc@rbi.org.in). The format is available on RBI website.",
+   "RBI Fraud Risk Directions for NBFCs, para 58\nThe Applicable NBFC shall also submit a quarterly Return (RBR) on Robberies, Dacoities, Thefts and Burglaries to RBI using online portal, covering all such cases during the quarter. This shall be submitted within 15 days from the end of the quarter to which it relates."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "lookalike-16": {
+  "status": "answer",
+  "text": "No, a payments bank shall not allow deposit accounts opened using OTP based e-KYC to operate for more than one year unless it carries out identification as per paragraph 23 or as per paragraphs 26 and 27 (V-CIP) [2]. If the bank does not complete the CDD procedure within a year, it must close the deposit account immediately [2].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 291,
+   "first_word": 10928,
+   "write": 13461,
+   "check": 0
+  },
+  "tokens_in": 1600,
+  "tokens_out": 81,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI KYC Directions for Payments Banks, para 25\nA. CDD Procedure in case of Individuals\nAccounts opened using Aadhaar OTP based e-KYC, in non-face-to-face mode, are subject to the following conditions:\n(1) The Customer shall give specific consent for the authentication through OTP.\n(2) As a risk-mitigating measure for such accounts, the bank shall ensure that it sends transaction alerts, OTP, etc., only to the mobile number of the customer registered with Aadhaar. The bank shall have a Board-approved policy delineating a robust process of due diligence for dealing with requests for change of mobile number in such accounts.\n(3) The aggregate balance of all the deposit accounts of the customer shall not exceed Rupees One Lakh. In case the balance exceeds the threshold, the bank shall cease the account’s operation, until it completes the CDD as mentioned at (5) below.\n(4) The aggregate of all credits in a financial year, in all the deposit accounts taken together, shall not exceed Rupees Two Lakh.\n(5) The bank shall not allow deposit accounts, opened using OTP based e-KYC to operate for more than one year unless it carries out identification as per paragraph 23 or as per paragraphs 26 and 27 (V-CIP). If the bank uses Aadhaar details under paragraph 26 and 27, it shall follow the process in its entirety, including fresh Aadhaar OTP authentication\n(6) If the bank does not complete the CDD procedure as mentioned above within a year; in respect of deposit accounts, the bank shall close the same immediately."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "unclear-01": {
+  "status": "ask",
+  "text": "Which institution are you referring to, as the amount depends on whether it is a Commercial Bank or an NBFC?",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 144,
+   "first_word": 4230,
+   "write": 5260,
+   "check": 0
+  },
+  "tokens_in": 783,
+  "tokens_out": 24,
+  "found": true,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "unclear-02": {
+  "status": "ask",
+  "text": "Are you asking about the requirements for Non-Banking Financial Companies (NBFCs) or for Commercial Banks?",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 74,
+   "first_word": 4439,
+   "write": 5391,
+   "check": 0
+  },
+  "tokens_in": 780,
+  "tokens_out": 24,
+  "found": true,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "unclear-04": {
+  "status": "answer",
+  "text": "For NBFCs, the balance in all accounts taken together shall not exceed ₹50,000 at any point of time [1]. The total credit in all accounts taken together shall not exceed Rupees One Lakh in a year [1].\n\nFor Commercial Banks, Payments Banks, and Small Finance Banks, the aggregate of all credits in a financial year does not exceed Rupees One Lakh [2, 3, 4]. The aggregate of all withdrawals and transfers in a month does not exceed ₹10,000 [2, 3, 4]. The balance at any point of time does not exceed ₹50,000, though this limit is not considered for deposits from Government grants, welfare benefits, and payments against procurements [2, 3, 4].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 98,
+   "first_word": 10295,
+   "write": 16622,
+   "check": 0
+  },
+  "tokens_in": 1577,
+  "tokens_out": 165,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI KYC Directions for NBFCs, para 28\nA. CDD Procedure in case of Individuals\nSimplified procedure for opening accounts by NBFCs: In case a person who desires to open an account is not able to produce documents, as specified in paragraph 23, NBFCs may at their discretion open accounts subject to the following conditions:\n(i) The NBFC shall obtain a self-attested photograph from the customer.\n(ii) The designated officer of the NBFC certifies under his signature that the person opening the account has affixed his signature or thumb impression in his presence.\n(iii) The account shall remain operational initially for a period of twelve months, within which CDD as per paragraph 23 or paragraph 26 and 27 shall be carried out.\n(iv) Balances in all their accounts taken together shall not exceed ₹50,000 at any point of time.\n(v) The total credit in all the accounts taken together shall not exceed Rupees One Lakh in a year.\n(vi) The NBFC shall make customer aware that no further transactions will be permitted until the full KYC procedure is completed in case Directions (4) and (5) above are breached by him.\n(vii) The NBFC shall notify the customer when the balance reaches ₹40,000 or the total credit in a year reaches ₹80,000 that appropriate documents for conducting the KYC must be submitted otherwise the operations in the account shall be stopped when the total balance in all the accounts taken together exceeds the limits prescribed in directions (4) and (5) above.",
+   "RBI KYC Directions for Commercial Banks, para 28\nA. CDD Procedure in case of Individuals\nNotwithstanding anything contained in paragraph 23 and as an alternative thereto, in case an individual who desires to open a bank account, the bank shall open a ‘Small Account’, which entails the following limitations:\n(1) the aggregate of all credits in a financial year does not exceed Rupees One Lakh;\n(2) the aggregate of all withdrawals and transfers in a month does not exceed ₹10,000; and\n(3) the balance at any point of time does not exceed ₹50,000.\nProvided that the bank shall not consider this limit on balance when making deposits through Government grants, welfare benefits and payment against procurements.\n(4) Further, small accounts are subject to the following conditions:\n(i) The bank shall obtain a self-attested photograph from the customer.\n(ii) The designated officer of the bank certifies under their signature that the person opening the account has affixed their signature or thumb impression in their presence.\nProvided that when the individual is a prisoner in a jail, they shall affix their signature or thumbprint in the presence of the officer-in-charge of the jail and the said officer shall certify the same under his signature. The account shall remain operational only if the prisoner annually submits the proof of address that the officer in-charge of the jail issues.",
+   "RBI KYC Directions for Payments Banks, para 28\nA. CDD Procedure in case of Individuals\nNotwithstanding anything contained in paragraph 23 and as an alternative thereto, in case an individual who desires to open a bank account, the bank shall open a ‘Small Account’, which entails the following limitations:\n(1) the aggregate of all credits in a financial year does not exceed Rupees One Lakh;\n(2) the aggregate of all withdrawals and transfers in a month does not exceed ₹10,000; and\n(3) the balance at any point of time does not exceed ₹50,000.\nProvided that the bank shall not consider this limit on balance when making deposits through Government grants, welfare benefits and payment against procurements.\n(4) Further, small accounts are subject to the following conditions:\n(i) The bank shall obtain a self-attested photograph from the customer.\n(ii) The designated officer of the bank certifies under their signature that the person opening the account has affixed their signature or thumb impression in their presence.\nProvided that when the individual is a prisoner in a jail, they shall affix their signature or thumbprint in the presence of the officer-in-charge of the jail and the said officer shall certify the same under his signature. The account shall remain operational only if the prisoner annually submits the proof of address that the officer in-charge of the jail issues.",
+   "RBI KYC Directions for Small Finance Banks, para 28\nA. CDD Procedure in case of Individuals\nNotwithstanding anything contained in paragraph 23 and as an alternative thereto, in case an individual who desires to open a bank account, the bank shall open a ‘Small Account’, which entails the following limitations:\n(1) the aggregate of all credits in a financial year does not exceed Rupees one lakh;\n(2) the aggregate of all withdrawals and transfers in a month does not exceed ₹10,000; and\n(3) the balance at any point of time does not exceed ₹50,000.\nProvided that the bank shall not consider this limit on balance when making deposits through Government grants, welfare benefits and payment against procurements.\n(4) Further, small accounts are subject to the following conditions:\n(i) The bank shall obtain a self-attested photograph from the customer.\n(ii) The designated officer of the bank certifies under their signature that the person opening the account has affixed their signature or thumb impression in their presence.\nProvided that when the individual is a prisoner in a jail, they shall affix their signature or thumbprint in the presence of the officer-in-charge of the jail and the said officer shall certify the same under his signature. The account shall remain operational only if the prisoner annually submits the proof of address that the officer in-charge of the jail issues."
+  ]
+ },
+ "unclear-05": {
+  "status": "ask",
+  "text": "Do you want to know the limit for Small PPIs or Full-KYC PPIs?",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 73,
+   "first_word": 16459,
+   "write": 17628,
+   "check": 0
+  },
+  "tokens_in": 2087,
+  "tokens_out": 21,
+  "found": true,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "absent-01": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 74,
+   "first_word": 5693,
+   "write": 5810,
+   "check": 0
+  },
+  "tokens_in": 634,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "absent-02": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 74,
+   "first_word": 9431,
+   "write": 9431,
+   "check": 0
+  },
+  "tokens_in": 1291,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "absent-04": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 68,
+   "first_word": 11591,
+   "write": 11680,
+   "check": 0
+  },
+  "tokens_in": 1644,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "absent-05": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 57,
+   "first_word": 6134,
+   "write": 6135,
+   "check": 0
+  },
+  "tokens_in": 899,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "absent-07": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 54,
+   "first_word": 12409,
+   "write": 12410,
+   "check": 0
+  },
+  "tokens_in": 1618,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "absent-08": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 76,
+   "first_word": 6254,
+   "write": 6256,
+   "check": 0
+  },
+  "tokens_in": 1011,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "absent-10": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 82,
+   "first_word": 6890,
+   "write": 6890,
+   "check": 0
+  },
+  "tokens_in": 1070,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "absent-11": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 113,
+   "first_word": 16608,
+   "write": 16608,
+   "check": 0
+  },
+  "tokens_in": 1735,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "hard-01": {
+  "status": "answer",
+  "text": "For a Point of Sale (PoS) transaction where the account was debited but no charge-slip was generated, the transaction must be auto-reversed within T + 5 days [1]. The payment system participant must pay a compensation of ₹100/- per day of delay beyond T + 5 days [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 79,
+   "first_word": 5282,
+   "write": 9016,
+   "check": 9
+  },
+  "tokens_in": 847,
+  "tokens_out": 69,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Digital Payments Customer Protection Directions for All payment system participants, para 4\nCard Transaction: Description of the incident: Card to card transfer Card account debited but the beneficiary card account not credited.; Framework for auto-reversal and compensation - Timeline for auto-reversal: Transaction to be reversed (R) latest within T + 1 day, if credit is not effected to the beneficiary account.; Framework for auto-reversal and compensation - Compensation payable: ₹100/- per day of delay beyond T + 1 day.\nCard Transaction: Description of the incident: Point of Sale (PoS) (Card Present) including Cash at PoS Account debited but confirmation not received at merchant location i.e., charge-slip not generated.; Framework for auto-reversal and compensation - Timeline for auto-reversal: Auto-reversal within T + 5 days.; Framework for auto-reversal and compensation - Compensation payable: ₹100/- per day of delay beyond T + 5 days.\nCard Transaction: Description of the incident: Card Not Present (CNP) (e-commerce) Account debited but confirmation not received at merchant’s system.; Framework for auto-reversal and compensation - Timeline for auto-reversal: Auto-reversal within T + 5 days.; Framework for auto-reversal and compensation - Compensation payable: ₹100/- per day of delay beyond T + 5 days."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "hard-02": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 385,
+   "first_word": 15324,
+   "write": 15399,
+   "check": 0
+  },
+  "tokens_in": 1787,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "hard-04": {
+  "status": "answer",
+  "text": "If no consent is received for activating the credit card, the card-issuer must close the credit card account without any cost to the customer within seven working days from the date of seeking confirmation from the customer [1, 2]. The card-issuer is also required to intimate the customer that the credit card account has been closed [2].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 135,
+   "first_word": 12516,
+   "write": 16025,
+   "check": 2
+  },
+  "tokens_in": 1224,
+  "tokens_out": 70,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Credit and Debit Card Directions for Commercial Banks, para 11\n(5) There have been instances where unsolicited / applied-for cards have been misused before reaching the persons in whose names these have been issued. It is emphasised that any loss arising out of misuse of such unsolicited cards shall be the responsibility of the card-issuer only and the person in whose name the card has been issued shall not be held responsible for the same.\n(6) Card-issuers shall seek One Time Password (OTP) based consent from the cardholder for activating a credit card, if the same has not been activated by the customer for more than 30 days from the date of issuance. If no consent is received for activating the card, card-issuers shall close the credit card account without any cost to the customer within seven working days from date of seeking confirmation from the customer. In case of a renewed or replaced card, the closure of an inactivated card shall be subject to payment of all dues by the cardholder.\nExplanation: (i) Customer-initiated process indicating intent to use a credit card such as PIN generation, modification of transaction control, Interactive Voice Response, recorded call to the customer care centre and SMS may be considered as activation of Credit Card.",
+   "RBI Credit and Debit Card Directions for Commercial Banks, para 11\n(4) The issue of unsolicited cards / upgradation is strictly prohibited. In case, an unsolicited card is issued / existing card upgraded and activated without the explicit consent of the recipient and the latter is billed for the same, the card-issuer shall not only reverse the charges forthwith, but also pay a penalty without demur to the recipient amounting to twice the value of the charges reversed. In addition, the person in whose name the card is issued can also approach the RBI Ombudsman who would determine the amount of compensation payable by the card-issuer to the recipient of the unsolicited card as per the provisions of the Ombudsman Scheme, i.e., for loss of complainant’s time, expenses incurred, harassment and mental anguish suffered by him / her.\nExplanation: In case a customer receives an unsolicited card, he / she should refrain from activating or providing consent for activation of card through OTP or any other means. If no consent is received for activating the card, the card-issuer is required to close the credit card account without any cost to the customer within seven working days from the date of seeking confirmation from the customer and shall also intimate the customer that the credit card account has been closed. Subsequent to receiving the intimation from the card-issuer that the card account has been closed, the customer shall destroy the card."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "hard-05": {
+  "status": "answer",
+  "text": "The card-issuer will initiate the closure process after notifying the cardholder [1]. If the cardholder does not reply within 30 days, the card account will be closed provided all dues are paid [1]. The issuer must then update the Credit Information Company/ies regarding the closure within 30 days [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 117,
+   "first_word": 6214,
+   "write": 9767,
+   "check": 5
+  },
+  "tokens_in": 943,
+  "tokens_out": 68,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Credit and Debit Card Directions for Commercial Banks, para 20\nE. Closure of Credit Card\nIf a credit card has not been used for a period of more than one year, the process to close the card shall be initiated after intimating the cardholder. If no reply is received from the cardholder within a period of 30 days, the card account shall be closed by the card-issuer, subject to payment of all dues by the cardholder. The information regarding the closure of card account shall also accordingly be updated with the Credit Information Company/ies within a period of 30 days.\nExplanation: In addition to financial transactions, any process initiated by the cardholder such as generation of statement, change of PIN, change in transaction controls, etc., shall be considered for treating a card as ‘used’. However, any calls made to the customer care centre, for reasons other than those cited above, shall not be considered towards usage of a card."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "hard-07": {
+  "status": "ask",
+  "text": "Is your startup applying for authorization as a Payment Aggregator or as a Prepaid Payment Instrument issuer?",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 344,
+   "first_word": 12058,
+   "write": 13433,
+   "check": 0
+  },
+  "tokens_in": 1411,
+  "tokens_out": 21,
+  "found": true,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "hard-08": {
+  "status": "answer",
+  "text": "The RBI shall issue an ‘in-principle’ approval for a period of six months for Prepaid Payment Instrument issuers [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 78,
+   "first_word": 9728,
+   "write": 10587,
+   "check": 0
+  },
+  "tokens_in": 1077,
+  "tokens_out": 28,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Prepaid Payment Instrument Directions for Prepaid Payment Instrument issuers, para 5\n5.4 Subject to meeting the eligibility criteria and other conditions, the RBI shall issue an ‘in-principle’ approval, which shall be valid for a period of six months. The entity shall submit a satisfactory System Audit Report (SAR) to RBI within these six months, failing which the in-principle approval shall lapse automatically. SAR shall be accompanied by a certificate from the CA regarding compliance with the minimum positive net-worth. An entity can seek one-time extension for a maximum period of six months for submission of SAR by making a request in writing, to DPSS, CO, RBI, Mumbai, in advance with valid reasons. The RBI reserves the right to decline such a request for extension.\n5.5 Subsequent to the issue of the in-principle approval, if any adverse features regarding the entity / promoters / group or business practices, etc., come to notice, RBI may impose additional conditions and if warranted, the in-principle approval may be withdrawn.\n5.6 Pursuant to receipt of satisfactory SAR, net-worth certificate and due diligence, RBI shall grant final Certificate of Authorisation (CoA). Entities granted final authorisation shall commence business within six months from the grant of CoA failing which the authorisation shall lapse automatically. An entity can seek one-time extension for a maximum period of six months by making a request in writing, to DPSS, CO, RBI, Mumbai, in advance with valid reasons. RBI reserves the right to decline such a request for extension."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "hard-10": {
+  "status": "answer",
+  "text": "The bank must provide a reasonable time of not less than 21 days for the Persons or Entities to respond to the Show Cause Notice. [1]",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 75,
+   "first_word": 8237,
+   "write": 9408,
+   "check": 0
+  },
+  "tokens_in": 1176,
+  "tokens_out": 32,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Fraud Risk Directions for Commercial Banks, para 6\nA. Governance Structure for Fraud Risk Management\nThe Policy shall also incorporate measures for ensuring compliance with principles of natural justice in a time-bound manner, which at a minimum, shall include:\n(1) Issuance of a detailed Show Cause Notice (SCN) to the Persons (including Third Party Service Providers and Professionals, inter-alia, architects, valuers, chartered accountants, advocates and other professionals / service providers), Entities and their Promoters / Whole-time and Executive Directors against whom allegation of fraud is being examined. The SCN shall provide complete details of transactions / actions / events basis which declaration and reporting of a fraud is being contemplated under these Directions. As non-whole-time directors (like nominee directors and independent directors) are normally not in charge of, or responsible to the company for the conduct of business of the company, the bank may take this into consideration before proceeding against such directors under these Directions.\n(2) The bank shall provide a reasonable time of not less than 21 days to the Persons / Entities on whom the SCN was served to respond to the said SCN.\n(3) The bank shall have a well laid out system for issuance of SCN and examination of the responses / submissions made by the Persons / Entities prior to declaring such Persons / Entities as fraudulent."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "hard-11": {
+  "status": "answer",
+  "text": "The Applicable NBFC must provide a reasonable time of not less than 21 days for Persons or Entities to respond to a Show Cause Notice [1].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 59,
+   "first_word": 7667,
+   "write": 9011,
+   "check": 0
+  },
+  "tokens_in": 1026,
+  "tokens_out": 32,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Fraud Risk Directions for NBFCs, para 6\nA. Governance Structure for Fraud Risk Management\nThe Policy shall also incorporate measures for ensuring compliance with principles of natural justice in a time-bound manner, which at a minimum, shall include:\n(1) Issuance of a detailed Show Cause Notice (SCN) to the Persons (including Third Party Service Providers and Professionals, inter-alia, architects, valuers, chartered accountants, and advocates and other professional / service providers), Entities and their Promoters / Whole-time and Executive Directors against whom allegation of fraud is being examined. The SCN shall provide complete details of transactions / actions / events basis which declaration and reporting of a fraud is being contemplated under these Directions. As non-whole-time directors (like nominee directors and independent directors) are normally not in charge of, or responsible to the company for the conduct of business of the company, the Applicable NBFC may take this into consideration before proceeding against such directors under these Directions.\n(2) The Applicable NBFC shall provide a reasonable time of not less than 21 days to the Persons / Entities on whom the SCN was served to respond to the said SCN.\n(3) The Applicable NBFC shall have a well laid out system for issuance of SCN and examination of the responses / submissions made by the Persons / Entities prior to declaring such Persons / Entities as fraudulent."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "hard-13": {
+  "status": "answer",
+  "text": "Authorised entities must furnish their System Audit Report (SAR) on an annual basis [5]. The report must be submitted within two months of the close of the financial year [5].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 56,
+   "first_word": 5299,
+   "write": 6839,
+   "check": 0
+  },
+  "tokens_in": 775,
+  "tokens_out": 39,
+  "found": true,
+  "cited_right": true,
+  "cited_text": [
+   "RBI Cyber Resilience Directions for Non-bank Payment System Operators, para 36\nSection (V) System Audit of Authorised Payment System Operators- Scope and Coverage\nAuthorised entities shall furnish their respective System Audit Report (SAR) conducted by CERT-IN empanelled auditors or a Certified Information Systems Auditor (CISA) registered with Information Systems Audit and Control Association (ISACA) or by a holder of a Diploma in Information System Audit (DISA) qualification of the Institute of Chartered Accountants of India (ICAI),on an annual basis within two months of close of their respective financial year. For entities which follow an April-March financial year, the system audit report should be submitted by 1st June of that year. Entities which follow calendar year annual closing, are advised to submit their SAR by 1st March of the following year."
+  ],
+  "judge": {
+   "by": "qwen3.5:9b",
+   "correct": true
+  }
+ },
+ "hard-14": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 91,
+   "first_word": 4708,
+   "write": 4708,
+   "check": 0
+  },
+  "tokens_in": 717,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ },
+ "hard-16": {
+  "status": "answer",
+  "text": "The sources do not provide a specific amount for charges related to not keeping a minimum balance. However, for credit cards, the Minimum Amount Due (MAD) must be calculated to ensure there is no negative amortization [1, 3]. Card-issuers are prohibited from capitalizing, or levying interest and charges on, unpaid taxes, levies, or charges [1, 4].",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 59,
+   "first_word": 13639,
+   "write": 17824,
+   "check": 1
+  },
+  "tokens_in": 1644,
+  "tokens_out": 79,
+  "found": false,
+  "cited_right": false,
+  "cited_text": [
+   "RBI Credit and Debit Card Directions for Commercial Banks, para 23\n(2) The terms and conditions for payment of credit card dues, including the minimum amount due, shall be stipulated so as to ensure there is no negative amortization. Card-issuers shall not capitalize i.e., levy interest or any other charges, on the unpaid taxes/levies/charges. Illustration: The outstanding amount of a credit card account at the end of month A is ₹10,000. Interest is calculated at a rate of 2% per month. Therefore, if the total outstanding is not paid on or before the due date, it would require payment of interest of ₹200 (2% of 10,000) along with tax and other charges of ₹50 (indicative figure) totalling to ₹250 in addition to the outstanding. The Minimum Amount Due (MAD) for the month A shall be calculated in a way that it does not result in negative amortization. Accordingly, the MAD shall not be less than ₹250 (indicative figure), so as to avoid capitalisation of interest or other charges in the subsequent statement.",
+   "RBI Credit Card Directions for NBFCs, para 23\nIllustration: The outstanding amount of a credit card account at the end of month A is ₹10,000. Interest is calculated at a rate of 2% per month. Therefore, if the total outstanding is not paid on or before the due date, it would require payment of interest of ₹200 (2% of 10,000) along with tax and other charges of ₹50 (indicative figure) totalling to ₹250 in addition to the outstanding. The Minimum Amount Due (MAD) for the month A shall be calculated in a way that it does not result in negative amortization. Accordingly, the MAD shall not be less than ₹250 (indicative figure), so as to avoid capitalisation of interest or other charges in the subsequent statement.\n(3) Card-issuers shall inform the cardholders of the implications of paying only ‘the minimum amount due’. A legend / warning to the effect that “Making only the minimum payment every month would result in the repayment stretching over months / years with consequential compounded interest payment on your outstanding balance\" shall be prominently displayed in all the billing statements to caution the cardholders about the pitfalls in paying only the minimum amount due. The MITC shall specifically explain that the ‘interest-free credit period’ is suspended if any balance of the previous month’s bill is outstanding.\n(4) For this purpose, card-issuers shall work out illustrative examples and include the same in the Welcome Kit sent to the cardholders and also place it on their website.",
+   "RBI Credit Card Directions for NBFCs, para 23\nF. Interest rates and other charges\nFurther, the card-issuers shall adhere to the following directions relating to interest rates and other charges on credit cards:\n(1) Card-issuers shall quote Annualized Percentage Rates (APR) on credit cards for different situations such as retail purchases, balance transfer, cash advances, non-payment of minimum amount due, late payment etc., if different. The method of calculation of APR shall be given with clear examples for better comprehension. The APR charged, and the annual fee shall be shown with equal prominence. The late payment charges, including the method of calculation of such charges and the number of days, shall be prominently indicated. The manner in which the outstanding unpaid amount has been arrived at for calculation of interest shall also be specifically shown with prominence in all the billing statements. These aspects shall also be shown in the Welcome Kit in addition to being shown in the billing statements.\n(2) The terms and conditions for payment of credit card dues, including the minimum amount due, shall be stipulated so as to ensure there is no negative amortization. Card -issuers shall not capitalize i.e., levy interest or any other charges, on the unpaid taxes/levies/charges"
+  ]
+ },
+ "hard-17": {
+  "status": "not_found",
+  "text": "I could not find this in the RBI rules I have.",
+  "problems": [],
+  "ms": {
+   "rewrite": 0,
+   "search": 96,
+   "first_word": 9633,
+   "write": 9634,
+   "check": 0
+  },
+  "tokens_in": 1027,
+  "tokens_out": 3,
+  "found": false,
+  "cited_right": false,
+  "cited_text": []
+ }
+}
