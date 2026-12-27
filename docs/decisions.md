@@ -61,3 +61,11 @@ What we chose, what we rejected, and why. New decisions are added as we build.
 
 ### 15. Two small functions for two model providers
 - **Changed from the plan:** we wanted to use the same request style for Ollama and Groq. Ollama's own style lets us set how much text the model can read and turn off its thinking step, so each provider has its own small function.
+
+### 16. No reranker
+- **Changed from the plan.** From our top 10 it could win one question of 43 at most. Numbers are in [phase 4](phase-4-better-search.md).
+
+### 17. Embeddings are saved in the repo
+- **Rejected:** computing them on each new computer.
+- **Why:** GitHub can check the search quality without a model, and a fresh start takes seconds. The file is 3.3 MB.
+- **Price:** after a change to the chunks or the test questions, run `uv run python -m app.save_embeddings`.

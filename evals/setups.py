@@ -16,4 +16,7 @@ SETUPS = {
     "label+twins+postgres words": replace(TWINS, words="postgres"),
     "label+twins+bm25": replace(TWINS, words="bm25"),
     "label+twins+bm25 at 0.3": replace(TWINS, words="bm25", words_weight=0.3),
+    # These two need:  uv sync --extra small   and   uv run python -m app.ingest para_label bge-small
+    "small model": replace(TWINS, embed_model="bge-small"),
+    "small model+bm25": replace(TWINS, embed_model="bge-small", words="bm25"),
 }

@@ -20,6 +20,8 @@ Each story has the same shape:
 | Tell me about a decision you changed | 1: The PDFs |
 | How do you know your tests are good? | 6: 100 percent was a warning |
 | How do you handle "I do not know"? | 7: The limit that could not work |
+| A bug that tests did not find? | 8: Everybody was the same visitor |
+| Did you decide not to build something? | 9: The reranker we did not add |
 
 ---
 
@@ -61,7 +63,8 @@ Each story has the same shape:
 - **How we found it:** each change was measured alone.
 - **Tried:** Postgres' ranking does not know that "bank" is common and "crypto" is rare. We wrote BM25, which does, in SQL. Recall rose to 90.7%. With a low weight, 94.2%. Still not better than without it.
 - **Fix:** we left word search out. The code and the numbers stay in the repo.
-- **Say it in 30 seconds:** "Everybody recommends hybrid search, so I built it, and it made my results worse. In rules about banks, the word bank is everywhere. I tried proper BM25 and a lower weight, and it still did not win, so I removed it. I would test it again if users search for circular numbers."
+- **The twist:** later we tested a much smaller embedding model for the public demo. There, the same word search **raised** recall from 77.9% to 86.0%.
+- **Say it in 30 seconds:** "Everybody recommends hybrid search, so I built it, and with my embedding model it made results worse: 95 down to 91 percent, even with proper BM25. Then I tried a small embedding model, and there it helped a lot: 78 up to 86. So hybrid search repairs a weak embedding model and can disturb a strong one. I would never add it without measuring."
 
 ## Story 6: 100 percent was a warning
 
@@ -77,3 +80,18 @@ Each story has the same shape:
 - **How we found out:** we printed the best score for each question. An answerable one had 0.38. One without an answer had 0.78.
 - **Fix:** no limit. The model reads the text and must choose ANSWER, ASK or NOT_FOUND. Code then checks what it wrote.
 - **Say it in 30 seconds:** "I wanted to refuse below a similarity limit. Then I looked at the scores, and an unanswerable question scored twice as high as an answerable one. Similar topic does not mean it contains the answer."
+
+## Story 8: Everybody was the same visitor
+
+- **Problem:** each visitor may ask 10 questions a minute. The API recognised visitors by their network address. But behind the web page, every request comes from the web server. So all people together would have shared one limit of 10.
+- **How we found it:** by reading the code again before putting it in Docker. On one computer with one user it looked perfect, and all tests passed.
+- **Fix:** read the visitor's address from the `X-Forwarded-For` header. That header is easy to fake: a visitor can send their own. Each server adds one address at the **end**, so we count from the end and ignore the rest.
+- **Result:** a test sends a made-up address in front and checks that it is ignored.
+- **Say it in 30 seconds:** "My rate limit worked in every test and would have failed with the second real user, because behind a proxy everyone has the same address. The obvious fix, trusting the first address in the header, is a security hole. So I only trust the part that my own proxy added."
+
+## Story 9: The reranker we did not add
+
+- **Problem:** most RAG guides end with "add a reranker". The plan had one too. Its download was slow, so we had time to ask: how much could it win?
+- **What we did:** a reranker only changes the order of what was found. So we measured recall with 5 and with 10 chunks: 95.3% and 97.7%. From those 10, even a perfect reranker can win one question of 43.
+- **Fix:** no reranker. One model less to run and explain.
+- **Say it in 30 seconds:** "Before adding a reranker I measured its best possible result. It could only gain two points, so I skipped it. Measuring the upper limit first is cheaper than building."

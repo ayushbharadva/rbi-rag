@@ -1,6 +1,8 @@
 """Finds the chunks that are most likely to answer a question.
 
-question -> who is it about? -> search by meaning + search by words -> merge -> (rerank) -> best chunks
+question -> who is it about? -> leave out lookalike rules -> search by meaning -> best chunks
+
+Search by words is here too, but off: it did not help (docs/phase-4-better-search.md).
 """
 
 import re

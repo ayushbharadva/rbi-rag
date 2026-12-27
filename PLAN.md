@@ -64,7 +64,7 @@ Each phase ends the same way: run it, test it, write the docs, log any story, co
 - Some questions are held back and used only at the end, so we do not tune for the test.
 - **Done when:** the baseline has scores and we have sorted its failures into types.
 
-### Phase 4: Better search
+### ✅ Phase 4: Better search
 - Add one thing at a time and measure each: keyword search, institution filter, reranking (a second model re-sorts the results), and two ways of chunking.
 - **Done when:** a table shows what each step gained and what it cost in time. Anything that does not help is removed.
 

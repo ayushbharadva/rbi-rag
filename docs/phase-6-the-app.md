@@ -1,6 +1,6 @@
 # Phase 6: The app
 
-**Status: works with a stand-in model. Still to do: try it with the real model, and put API and web page in Docker.**
+**Status: works with a stand-in model. Still to do: try it with the real model.**
 
 ## API (`app/main.py`)
 | Address | What it does |
@@ -27,7 +27,7 @@ Words appear while the model writes, but we can only check a finished answer. So
 ## Protection
 | Risk | What we do |
 | --- | --- |
-| One visitor asks non-stop | 10 questions a minute for each visitor |
+| One visitor asks non-stop | 10 questions a minute for each visitor, also behind the web server (story 8) |
 | Everybody asks at once | At most 4 at the same moment, then "please try again" |
 | The same question again | A saved answer. It is thrown away if the model, prompt, search or rules change |
 | Instructions hidden in a question | The prompt says to ignore them, and the checks still apply |
@@ -40,3 +40,16 @@ Words appear while the model writes, but we can only check a finished answer. So
 
 ## Web page (`web/`)
 A click on a citation opens the real RBI paragraph beside the answer, with the used passage marked. A user can check an answer without trusting us.
+
+## Docker
+```bash
+docker compose up -d --build --wait     # then open http://localhost:3100
+```
+
+| Container | What | Reachable from |
+| --- | --- | --- |
+| `rbi-rag-web` | The page. Passes `/api` on to the API | this computer, port 3100 |
+| `rbi-rag-api` | Loads the rules at the first start, then answers | only the other containers |
+| `rbi-rag-db` | Postgres | this computer, port 5434 |
+
+**Ollama stays outside Docker.** On a Mac, Docker cannot use the graphics chip, so a model inside a container would run on the processor only, much slower.

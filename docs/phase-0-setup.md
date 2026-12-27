@@ -10,7 +10,7 @@
 | 4 | GitHub runs the tests on every push | A mistake shows up in about a minute, not in the demo |
 
 ```bash
-docker compose up -d --wait
+docker compose up -d --wait db
 uv sync
 uv run pytest
 ```

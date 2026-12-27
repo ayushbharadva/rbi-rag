@@ -36,7 +36,31 @@ uv run python -m evals.search baseline --details
 
 **Word search.** This is the textbook advice ("always use hybrid search"), and it made results worse. Words such as "bank" and "customer" are in nearly every chunk, so the word search adds noise. Postgres' own ranking does not know that a rare word matters more. We wrote BM25 in SQL, which does know this. It was better, but still below search by meaning alone.
 
-That does not mean hybrid search is bad. It means it did not help **here**, with these questions and this embedding model. People who search for exact circular numbers might need it.
+### Then the same test with a smaller embedding model
+`bge-small` is much smaller: 133 MB on disk. Our default model is 639 MB on disk and uses 1.2 GB of memory. It would fit on a free server.
+
+| Embedding model | Search | recall@5 | recall@8 | recall@10 |
+| --- | --- | --- | --- | --- |
+| qwen3-embedding 0.6b | meaning | **95.3** | 97.7 | 97.7 |
+| qwen3-embedding 0.6b | meaning + BM25 | 90.7 | 95.3 | 95.3 |
+| bge-small | meaning | 77.9 | 88.4 | 90.7 |
+| bge-small | meaning + BM25 | **86.0** | 90.7 | 90.7 |
+
+With the small model, word search **helps**. With the strong model, it hurts. So the honest answer to "is hybrid search better?" is: it depends on how good your embedding model is, so measure it.
+
+**Reranker: not used, and we can say why without trying one.** A reranker puts the found chunks in a better order. It cannot find new ones. Between our top 5 and our top 10 there is only one more question to win (95.3 against 97.7). That is not worth a second model and more waiting time.
+
+(bge-small was measured with its original version through `sentence-transformers`. The app would use a compressed version of it, which can differ a little.)
+
+## The alarm on GitHub
+Every push runs `evals.search gate`. It stops the change if recall falls below 93, MRR below 80, or a rule for the wrong institution appears. No model runs there: the embeddings are saved in `data/embeddings.npz` (3.3 MB).
+
+We tested the alarm by making the search worse on purpose. Both times it stopped:
+
+| Change | Reason given |
+| --- | --- |
+| Lookalike filter off | a rule for the wrong institution is in the results |
+| Old fixed-size chunks | recall@5 is 81.4, it must be at least 93.0 |
 
 ## What is still missed
 Two dev questions. Example: "Someone **inside the wallet company stole** from my wallet". The rule says "contributory fraud / negligence on the part of the issuer". The words and the style are too far apart.
