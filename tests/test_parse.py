@@ -51,6 +51,11 @@ def test_a_paragraph_is_read_correctly():
     assert "at least once in every two years for high-risk customers" in p.text
 
 
+def test_a_heading_inside_a_paragraph_does_not_leak_into_the_next_one():
+    assert "Digital KYC Process" not in para(13141, "28").heading
+    assert para(13141, "43").heading != para(13141, "42").heading
+
+
 def test_letters_are_used_when_a_rule_has_no_numbers():
     assert "₹5,000/-" in para(13760, "F").text
 
@@ -58,6 +63,14 @@ def test_letters_are_used_when_a_rule_has_no_numbers():
 def test_merged_table_cells_are_repeated():
     t = BeautifulSoup("<table><tr><td rowspan=2>ATM</td><td>x</td></tr><tr><td>y</td></tr></table>", "lxml").table
     assert table_rows(t) == [["ATM", "x"], ["ATM", "y"]]
+
+
+def test_a_table_row_can_be_understood_alone():
+    """Search can return a single row, so it must say which payment system it is about."""
+    rows = [x for x in para(13807, "4").lines if "Account debited but the beneficiary account is not credited" in x]
+    assert any(x.startswith("Immediate Payment System (IMPS)") for x in rows)
+    assert any(x.startswith("Unified Payments Interface") for x in rows)
+    assert all("Compensation payable: ₹100" in x for x in rows)
 
 
 def test_list_letters_are_added():

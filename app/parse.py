@@ -4,7 +4,6 @@ RBI pages are flat: headings, paragraphs and tables follow each other without ne
 So we walk through them in order and remember which chapter and paragraph we are in.
 """
 
-import itertools
 import re
 from dataclasses import dataclass, field
 
@@ -98,20 +97,29 @@ def table_rows(table: Tag) -> list[list[str]]:
 
 
 def table_lines(table: Tag) -> list[str]:
-    """One line per row: "Incident: ATM failed; Timeline: T+5 days"."""
-    lines, header = [], None
+    """One line per row that can be understood alone, because search may return only that row:
+    "UPI: Description: Account debited but ...; Timeline: ...; Compensation: ..."
+    """
+    lines: list[str] = []
+    header: list[str] = []
+    group = ""
     for row in table_rows(table):
-        if len(set(row)) == 1:  # one cell across the whole table: a caption or a group title
+        if len(set(row)) == 1:  # one cell across the whole table: a caption or a note
             lines.append(row[0])
-        elif header is None:
+        elif not header:
             header = row
+        elif row[0] and row[0] == header[0]:  # a second header row under a merged first one
+            header = [h if h == r else f"{h} - {r}" for h, r in zip(header, row)]
+        elif re.fullmatch(r"[IVX]+", "".join(row)):  # column numbers: I, II, III, IV
+            continue
+        elif len(row) > 2 and len(set(row[1:])) == 1 and len(row[1]) < 80:  # "3 | IMPS": a group title
+            group = f"{row[1]}: "
         elif len(row) == len(header):
-            lines.append("; ".join(f"{h}: {v}" if h else v for h, v in zip(header, row) if v))
+            cells = [f"{h}: {v}" for h, v in zip(header, row) if v and not re.match(r"s[lr]?\.? ?no", h, re.IGNORECASE)]
+            lines.append(group + "; ".join(cells))
         else:
-            lines.append("; ".join(v for v in row if v))
-    if header and not lines:
-        lines.append("; ".join(header))
-    return lines
+            lines.append(group + "; ".join(v for v in row if v))
+    return lines or ["; ".join(header)]
 
 
 def blocks(content: Tag):
@@ -149,16 +157,25 @@ def parse(html: str) -> Document:
     has_numbers = sum(bool(NUMBERED.match(t)) for t in texts) >= 5
 
     paragraphs: list[Paragraph] = []
-    chapter = heading = prefix = ""
+    chapter = section = pending = prefix = ""  # pending: a heading whose owner we do not know yet
     last_number = 0
     current: Paragraph | None = None
 
     def start(number: str, own_heading: str = "") -> Paragraph:
         if number == "Introduction" and paragraphs and not prefix:
             number = f"{chapter.split(' – ')[0].split(' - ')[0]} / Introduction"  # keeps numbers unique
-        p = Paragraph(f"{prefix} / {number}" if prefix else number, chapter, own_heading or heading)
+        p = Paragraph(f"{prefix} / {number}" if prefix else number, chapter, own_heading or section)
         paragraphs.append(p)
         return p
+
+    def settle(new_paragraph: bool) -> None:
+        """A heading before a new paragraph names a section. Before plain text, it is part of that paragraph."""
+        nonlocal section, pending
+        if pending and (new_paragraph or current is None):
+            section = pending
+        elif pending:
+            current.lines.append(pending)
+        pending = ""
 
     for tag, text in zip(items, texts):
         classes = tag.get("class") or []
@@ -167,21 +184,23 @@ def parse(html: str) -> Document:
             continue
         if "footnote" in classes:
             if not paragraphs or paragraphs[-1].number != "Footnotes":
-                chapter, heading, prefix, current = "", "", "", None
+                settle(new_paragraph=False)
+                chapter, section, prefix, current = "", "", "", None
                 current = start("Footnotes", "Footnotes")
             current.lines.append(text)
             continue
         if tag.name == "table":
+            settle(new_paragraph=False)
             current = current or start("Introduction")
             current.lines += table_lines(tag)
             continue
 
         if is_heading and CHAPTER.match(text):
-            chapter, heading, current = text, "", None
+            chapter, section, pending, current = text, "", "", None
             continue
         if is_heading and (m := APPENDIX.match(text)) and len(text) < 120:
             prefix = clean(f"{m.group(1).title()} {m.group(3)}")
-            chapter, heading, current, last_number = text, "", None, 0
+            chapter, section, pending, current, last_number = text, "", "", None, 0
             continue
 
         m = NUMBERED.match(text)
@@ -190,32 +209,27 @@ def parse(html: str) -> Document:
                 and (int(m[1]) > last_number or m[2]):
             last_number = int(m[1])
             rest = text[m.end():]
-            title_in_text = is_heading or (tag.find(class_="head") and text_of(tag.find(class_="head")) == rest)
-            if is_heading or title_in_text:
-                heading = rest
-            current = start(m[1] + m[2])
+            bold = tag.find(class_="head")
+            settle(new_paragraph=True)
+            current = start(m[1] + m[2], rest if is_heading or (bold and text_of(bold) == rest) else "")
             current.lines.append(rest)
             continue
         if is_heading and not has_numbers and (m := LETTERED.match(text)):
-            heading = text[m.end():]
-            current = start(m[1])
-            current.lines.append(heading)
+            settle(new_paragraph=True)
+            current = start(m[1], text[m.end():])
+            current.lines.append(current.heading)
             continue
         if is_heading:
-            if chapter and not heading and current is None and re.fullmatch(CHAPTER, chapter):
+            if chapter and not section and not pending and current is None and re.fullmatch(CHAPTER, chapter):
                 chapter = f"{chapter} – {text}"  # "Chapter I" and its name on two lines
-                continue
-            heading = text
-            if current is not None:
-                current.lines.append(text)
+            else:
+                pending = f"{pending} – {text}" if pending else text
             continue
 
+        settle(new_paragraph=False)
         if current is None:
             current = start("Introduction")
         current.lines.append(f"{list_marker(tag)} {text}" if tag.name == "li" else text)
 
-    # A heading that was followed by a new paragraph belongs to that one, not to the one before.
-    for p, following in itertools.pairwise(paragraphs):
-        while p.lines and len(p.lines) > 1 and p.lines[-1] == following.heading:
-            p.lines.pop()
+    settle(new_paragraph=False)
     return Document(title, date, [p for p in paragraphs if p.lines])

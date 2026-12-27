@@ -1,5 +1,6 @@
 """The connection to Postgres."""
 
+import atexit
 from functools import lru_cache
 
 from pgvector.psycopg import register_vector
@@ -17,7 +18,7 @@ def _prepare(conn):
 
 @lru_cache
 def pool() -> ConnectionPool:
-    return ConnectionPool(
+    p = ConnectionPool(
         settings.database_url,
         min_size=1,
         max_size=8,
@@ -26,6 +27,8 @@ def pool() -> ConnectionPool:
         kwargs={"row_factory": dict_row},
         open=True,
     )
+    atexit.register(p.close)  # otherwise every command line run waits 10 seconds at the end
+    return p
 
 
 def create_tables() -> None:
