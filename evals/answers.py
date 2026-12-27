@@ -43,6 +43,11 @@ def write(path: Path, rows: dict) -> None:
     path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
 
 
+def seconds(ms: dict[str, int]) -> float:
+    """The whole waiting time. "write" starts after the search, so it already contains "first_word"."""
+    return sum(v for step, v in ms.items() if step != "first_word") / 1000
+
+
 def run(model: str, split: str) -> None:
     path = file_for(model, split)
     rows = read(path)
@@ -60,7 +65,7 @@ def run(model: str, split: str) -> None:
             "cited_text": [source_text(c) for c in cited],
         }
         write(path, rows)
-        print(f"{q['id']:13} {r.status:12} {sum(r.ms.values()) / 1000:5.1f}s  {r.text[:110]!r}", flush=True)
+        print(f"{q['id']:13} {r.status:12} {seconds(r.ms):5.1f}s  {r.text[:110]!r}", flush=True)
 
 
 def verdict(question: str, right: str, answer: str, by: str) -> bool:
@@ -117,19 +122,20 @@ def score(model: str, split: str) -> dict:
     of = lambda *types: [r for i, r in rows.items() if qs[i]["type"] in types]
     percent = lambda xs: round(100 * sum(xs) / len(xs), 1) if xs else "-"
     facts, answered = of("direct", "lookalike"), [r for r in of("direct", "lookalike") if r["status"] == "answer"]
-    seconds = sorted(sum(r["ms"].values()) / 1000 for r in rows.values())
+    total = sorted(seconds(r["ms"]) for r in rows.values())
     first = [r["ms"].get("first_word", 0) / 1000 for r in rows.values()]
     return {
         "questions": len(rows),
         "correct": percent([r.get("judge", {}).get("correct", False) for r in facts]) if any("judge" in r for r in facts) else "-",
         "cites the proof": percent([r["cited_right"] for r in answered]),
         "refuses when it should": percent([r["status"] == "not_found" for r in of("absent")]),
+        "invents an answer": percent([r["status"] == "answer" for r in of("absent")]),
         "asks when unclear": percent([r["status"] == "ask" for r in of("unclear")]),
         "refuses by mistake": percent([r["status"] in ("not_found", "ask") for r in facts]),
         "stopped by the check": percent([r["status"] == "failed_check" for r in rows.values()]),
         "first word (s)": round(statistics.median(first), 1),
-        "median (s)": round(statistics.median(seconds), 1),
-        "p95 (s)": round(seconds[int(0.95 * (len(seconds) - 1))], 1),
+        "median (s)": round(statistics.median(total), 1),
+        "p95 (s)": round(total[int(0.95 * (len(total) - 1))], 1),
         "tokens in / out": f"{statistics.mean(r['tokens_in'] for r in rows.values()):.0f} / {statistics.mean(r['tokens_out'] for r in rows.values()):.0f}",
     }
 
