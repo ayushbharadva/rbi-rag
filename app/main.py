@@ -71,6 +71,18 @@ def check_limit(visitor: str) -> None:
         times.append(now)
 
 
+def visitor(request: Request) -> str:
+    """Behind the web page, every request comes from the web server. The real address is in a header.
+
+    Each proxy adds one address at the END of that header. Everything before our own proxies' entries was sent
+    by the visitor and can be made up, so we count from the end.
+    """
+    chain = [a.strip() for a in request.headers.get("x-forwarded-for", "").split(",") if a.strip()]
+    if settings.proxies and len(chain) >= settings.proxies:
+        return chain[-settings.proxies]
+    return request.client.host if request.client else "unknown"
+
+
 def event(kind: str, data: object) -> str:
     return f"event: {kind}\ndata: {json.dumps(data, ensure_ascii=False, default=str)}\n\n"
 
@@ -119,7 +131,7 @@ def events(body: Question) -> Iterator[str]:
 
 @app.post("/api/ask")
 def ask(body: Question, request: Request) -> StreamingResponse:
-    check_limit(request.client.host if request.client else "unknown")
+    check_limit(visitor(request))
     return StreamingResponse(events(body), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 

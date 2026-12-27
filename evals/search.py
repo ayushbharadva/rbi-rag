@@ -2,6 +2,7 @@
 
     uv run python -m evals.search baseline            scores one setup on the dev questions
     uv run python -m evals.search baseline --details  also shows every miss
+    uv run python -m evals.search gate                stops with an error if the search got worse (used on GitHub)
 """
 
 import statistics
@@ -15,7 +16,7 @@ from evals.setups import SETUPS
 
 def score(cfg: SearchConfig, split: str = "dev", details: bool = False) -> dict:
     rows, times = [], []
-    search("warm up", cfg)
+    search(questions(split)[0]["question"], cfg)  # the first search is slow, so it does not count
     for q in questions(split):
         if q["type"] == "absent":
             continue
@@ -50,7 +51,25 @@ def score(cfg: SearchConfig, split: str = "dev", details: bool = False) -> dict:
     }
 
 
+# A little below today's 95.3 and 83.2: one lost question is allowed, two are not.
+LIMITS = {"recall@5": 93.0, "mrr": 80.0}
+
+
+def gate() -> None:
+    result = score(SearchConfig(), details=True)
+    print(result)
+    problems = [f"{name} is {result[name]}, it must be at least {low}" for name, low in LIMITS.items() if result[name] < low]
+    if result["wrong rule in top 5"] > 0:
+        problems.append("a rule for the wrong institution is in the results")
+    if problems:
+        sys.exit("The search got worse: " + "; ".join(problems))
+    print("Search quality is fine.")
+
+
 if __name__ == "__main__":
+    if "gate" in sys.argv:
+        gate()
+        sys.exit()
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     split = "held" if "--held" in sys.argv else "dev"
     results = {name: score(SETUPS[name], split, "--details" in sys.argv) for name in args or SETUPS}

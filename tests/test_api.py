@@ -63,3 +63,18 @@ def test_a_place_is_given_back_after_every_question(client):
 
 def test_unknown_paragraph(client):
     assert client.get("/api/paragraph/999999999").status_code == 404
+
+
+def test_visitors_behind_the_web_page_are_told_apart(monkeypatch):
+    from starlette.requests import Request
+
+    from app.config import settings
+    from app.main import visitor
+
+    def who(header):
+        return visitor(Request({"type": "http", "client": ("10.0.0.2", 1), "headers": [(b"x-forwarded-for", header)]}))
+
+    assert who(b"1.1.1.1") == "10.0.0.2"  # no proxy of ours: the header is not trusted
+    monkeypatch.setattr(settings, "proxies", 1)
+    assert who(b"1.1.1.1") == "1.1.1.1"
+    assert who(b"9.9.9.9, 1.1.1.1") == "1.1.1.1"  # the visitor made up the first address

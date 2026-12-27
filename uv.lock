@@ -1304,6 +1304,7 @@ dependencies = [
     { name = "beautifulsoup4" },
     { name = "fastapi" },
     { name = "fastembed" },
+    { name = "httpx" },
     { name = "lxml" },
     { name = "openai" },
     { name = "pgvector" },
@@ -1314,7 +1315,6 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "httpx" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -1324,6 +1324,7 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "fastapi", specifier = ">=0.168.5" },
     { name = "fastembed", specifier = ">=0.10.0" },
+    { name = "httpx", specifier = ">=0.29.0" },
     { name = "lxml", specifier = ">=6.2.1" },
     { name = "openai", specifier = ">=3.76.1" },
     { name = "pgvector", specifier = ">=0.5.1" },
@@ -1334,7 +1335,6 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "httpx", specifier = ">=0.29.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.8" },
 ]
