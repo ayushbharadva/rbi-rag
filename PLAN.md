@@ -46,11 +46,11 @@ So the story is: *"I built a basic version, measured where it failed, fixed it s
 
 Each phase ends the same way: run it, test it, write the docs, log any story, commit and push.
 
-### Phase 0: Setup
+### ✅ Phase 0: Setup
 - Repo, Postgres in Docker (port 5434, because 5432 and 5433 are taken), settings, first automatic test run on GitHub.
 - **Done when:** one command starts the database and the tests pass on GitHub.
 
-### Phase 1: Read the RBI rules
+### ✅ Phase 1: Read the RBI rules
 - Save the 19 web pages once. Split each into chapters and numbered paragraphs, and keep tables readable.
 - Cut the text into chunks (small pieces) and store them with document name, institution type, chapter, paragraph and date.
 - **Done when:** all 19 are stored, running it twice creates no duplicates, and hand-checked paragraphs match the website.
@@ -59,7 +59,7 @@ Each phase ends the same way: run it, test it, write the docs, log any story, co
 - The simplest version: turn the question into numbers (an embedding), find the closest chunks, let the local model answer.
 - **Done when:** a question in the terminal gets an answer. This is our **baseline**, the version that every improvement is compared with.
 
-### Phase 3: Test set, before any improvement
+### ✅ Phase 3: Test set, before any improvement
 - About 60 questions with known answers: normal, lookalike institutions, unclear, and not in the documents.
 - Some questions are held back and used only at the end, so we do not tune for the test.
 - **Done when:** the baseline has scores and we have sorted its failures into types.

@@ -1,6 +1,6 @@
 # Architecture
 
-**This is the planned design. Each phase updates it to match what was really built.**
+**This shows what is built. Running everything in Docker and the public demo are still to come.**
 
 ## 1. The whole system
 
@@ -10,14 +10,14 @@ flowchart LR
     W -->|question| A[FastAPI backend]
     A -->|answer, word by word| W
     A <--> P[(Postgres + pgvector<br/>chunks, embeddings, logs)]
-    A --> E[Small search models<br/>embedding and reranker]
+    A --> E[Small embedding model]
     A --> S{Which model?<br/>one setting}
     S -->|on the Mac| O[Ollama<br/>Gemma or Qwen]
     S -->|public demo| G[Groq<br/>open model]
 ```
 
 - The web page never talks to a model or the database directly, so keys and limits stay on the server.
-- Ollama and Groq both accept the same style of request. Changing the model is a setting, not new code.
+- Changing the model is a setting, not new code. `app/llm.py` has one small function for each provider.
 
 ## 2. Preparing the documents (runs once, and again when RBI changes a rule)
 
@@ -40,40 +40,38 @@ flowchart TD
 ```mermaid
 flowchart TD
     Q[Question] --> C1[Check length and limits]
-    C1 --> R[Make a follow-up question complete]
-    R --> I[Find the institution type]
-    I --> V[Search by meaning<br/>embeddings]
-    I --> K[Search by words<br/>Postgres full text]
-    V --> M[Merge both lists<br/>reciprocal rank fusion]
-    K --> M
-    M --> X[Rerank<br/>keep the best few]
-    X --> D{Is the text enough?}
-    D -->|no| N[Say: I could not find this]
-    D -->|differs by institution| T[Ask: which institution?]
-    D -->|yes| L[Model writes the answer<br/>with citations]
-    L --> Z{Are the citations real?}
+    C1 --> SV{Answered before?}
+    SV -->|yes| OUT
+    SV -->|no| R[Make a follow-up question complete]
+    R --> I[Find the institution in the question]
+    I --> T[Leave out lookalike rules<br/>of other institutions]
+    T --> V[Search by meaning<br/>keep the best 5 chunks]
+    V --> L{Model reads them<br/>and decides}
+    L -->|NOT_FOUND| N[Say: I could not find this]
+    L -->|ASK| A[Ask: which institution?]
+    L -->|ANSWER| W[Write the answer<br/>with citations]
+    W --> Z{Code checks:<br/>real citations?<br/>numbers in the cited text?}
     Z -->|yes| OUT[Show answer and sources]
-    Z -->|no| N
+    Z -->|no| F[Say: could not confirm<br/>show the paragraphs]
 ```
 
 ### One question, step by step
 
-*"How often must a bank update KYC for high-risk customers?"*
+*"How often must an NBFC update the KYC of high-risk customers?"*
 
-1. **Institution:** "a bank" points to commercial banks, not NBFCs.
-2. **Search by meaning** finds text about "periodic updation", even though the user wrote "update".
-3. **Search by words** finds exact terms such as "high-risk" and "KYC".
-4. **Merge and rerank** should put paragraph 42 of the Commercial Banks KYC rule on top.
-5. **Model** answers "at least once every two years" and cites paragraph 42.
-6. **Check:** paragraph 42 really was in the text given to the model, so the answer is shown.
+1. **Institution:** the question says "NBFC".
+2. **Lookalikes:** there is an NBFC version of the KYC rule, so the three versions for banks are left out.
+3. **Search** compares meaning. "update" also finds "periodic updation". Paragraph 42 of the NBFC rule is found.
+4. **Model** should write "At least once every two years [1]".
+5. **Check:** source 1 exists, and "2" is in its text ("two years"). The answer is shown.
 
-**Open problem:** words appear while the model is still writing, but the citation check needs the finished answer. Phase 6 must solve this, for example by marking the answer "checking sources" until the check is done.
+**Not used:** word search (hybrid search). It made the results worse, see [phase 4](phase-4-better-search.md).
 
 ## 4. Measuring quality
 
 ```mermaid
 flowchart LR
-    T[About 60 questions<br/>with known answers] --> S1[Test the search<br/>right paragraph in the top 5?]
+    T[78 questions<br/>with known answers] --> S1[Test the search<br/>right paragraph in the top 5?]
     T --> S2[Test the answer<br/>true to the text? real citation?<br/>refuses when it should?]
     S1 --> R[Score table]
     S2 --> R
@@ -89,6 +87,6 @@ flowchart LR
 | --- | --- | --- |
 | Web page, API, database | Docker | Free hosting, chosen in Phase 7 |
 | Model that writes answers | Ollama, outside Docker | Groq |
-| Embedding and reranking | On the Mac | Must fit the host's memory |
+| Embedding | Ollama, outside Docker | Must fit the host's memory |
 
 The Mac has 16 GB of memory and an answer model uses about 7 to 8 GB, so only one of the two answer models is loaded at a time.

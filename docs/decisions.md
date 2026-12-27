@@ -42,3 +42,22 @@ What we chose, what we rejected, and why. New decisions are added as we build.
 
 ### 10. The other model acts as judge
 - **Why:** a model may be too kind to its own answers, so Gemma judges Qwen and Qwen judges Gemma. Ayush marks about 25 answers by hand to check the judges.
+
+## Made while building
+
+### 11. No vector index
+- **Rejected:** HNSW, the usual index for vectors.
+- **Why:** it is faster but can miss results. We have about 1,600 chunks, and comparing with all of them takes about 5 ms. It becomes useful with far more chunks.
+
+### 12. No word search
+- **Why:** it lowered the scores in every form we tried. Numbers are in [phase 4](phase-4-better-search.md).
+
+### 13. The proof is a quote, not a chunk number
+- **Why:** chunk numbers change each time we cut the text in another way. A quote from the rule stays the same.
+
+### 14. A failed check hides the answer
+- **Rejected:** showing it with a warning.
+- **Why:** people read the number and skip the warning. A wrong amount in a rule is worse than no answer.
+
+### 15. Two small functions for two model providers
+- **Changed from the plan:** we wanted to use the same request style for Ollama and Groq. Ollama's own style lets us set how much text the model can read and turn off its thinking step, so each provider has its own small function.

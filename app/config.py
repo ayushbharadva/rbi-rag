@@ -22,5 +22,8 @@ class Settings(BaseSettings):
     chunk_style: str = "para_label"
     embed_model: str = "qwen3-embedding:0.6b"
 
+    questions_per_minute: int = 10  # for each visitor
+    max_parallel: int = 4  # questions answered at the same moment
+
 
 settings = Settings()

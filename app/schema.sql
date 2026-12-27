@@ -32,3 +32,25 @@ CREATE TABLE IF NOT EXISTS chunks (
 CREATE INDEX IF NOT EXISTS chunks_words ON chunks USING gin (words);
 CREATE INDEX IF NOT EXISTS chunks_index ON chunks (style, embed_model, rbi_id);
 -- There is no vector index on purpose: see docs/decisions.md.
+
+-- One row per question: what was asked, what came out, how long each step took.
+CREATE TABLE IF NOT EXISTS question_log (
+    id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    asked_at   timestamptz NOT NULL DEFAULT now(),
+    question   text NOT NULL,
+    status     text NOT NULL,            -- answer, ask, not_found, failed_check, error
+    problems   text[] NOT NULL DEFAULT '{}',
+    chunks     bigint[] NOT NULL DEFAULT '{}',
+    model      text NOT NULL DEFAULT '',
+    tokens_in  integer NOT NULL DEFAULT 0,
+    tokens_out integer NOT NULL DEFAULT 0,
+    ms         jsonb NOT NULL DEFAULT '{}',
+    cached     boolean NOT NULL DEFAULT false,
+    helpful    boolean                    -- thumbs up or down
+);
+
+CREATE TABLE IF NOT EXISTS saved_answers (
+    key      text PRIMARY KEY,           -- changes with the question, model, prompt, search setup or rule text
+    result   jsonb NOT NULL,
+    saved_at timestamptz NOT NULL DEFAULT now()
+);

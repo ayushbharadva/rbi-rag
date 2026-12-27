@@ -14,11 +14,12 @@ Each story has the same shape:
 
 | Interview question | Story |
 | --- | --- |
-| What was the hardest part? | *Filled in when it happens* |
-| Tell me about a difficult bug | *Filled in when it happens* |
-| Tell me about a decision you changed | Story 1 |
-| How did you choose your data? | Story 2 |
-| What would you do differently? | *Filled in at the end* |
+| What was the hardest part? | 2: Right paragraph, wrong rule |
+| Tell me about a difficult bug | 3: The rows that forgot their name, or 4: The heading that leaked |
+| When did the textbook advice not work? | 5: Hybrid search made it worse |
+| Tell me about a decision you changed | 1: The PDFs |
+| How do you know your tests are good? | 6: 100 percent was a warning |
+| How do you handle "I do not know"? | 7: The limit that could not work |
 
 ---
 
@@ -30,9 +31,49 @@ Each story has the same shape:
 - **Result:** a simpler system. The page already has chapters and paragraph numbers as text, which is what citations need.
 - **Say it in 30 seconds:** "I tested the data source before designing around it. The PDFs were blocked for scripts, but the web version had the same rule with better structure. That removed the whole PDF-reading step."
 
-## Story 2: Many documents that look the same
+## Story 2: Right paragraph, wrong rule
 
-- **Problem:** RBI has separate KYC rules for commercial banks, NBFCs, small finance banks, payments banks and more. A search can find the right paragraph in the wrong document.
-- **How we found it:** we listed all the rules on RBI's site before choosing, and saw the same titles repeated for each institution type.
-- **Fix:** planned: label every chunk with its institution, filter by it, and ask the user when it is unclear.
-- **Result:** *open. Phase 3 measures how often the basic version gets this wrong, and Phase 4 measures the fix.*
+- **Problem:** RBI has almost the same rule for commercial banks, NBFCs, small finance banks and payments banks. The basic version often put the wrong institution's rule in front of the model. Such an answer looks perfect: good text, real citation, wrong for the person who asked. Example: a bank may close fraud cases up to ₹1 crore, an NBFC only up to ₹25 lakh.
+- **How we found it:** we wrote test questions about these pairs. In the basic version the wrong rule was on top in 38.5% of them.
+- **Fix:** first a label with the institution on each chunk. The wrong rule was never on top again, and it looked solved. Then we asked a better question: is **any** of the 5 chunks from the wrong rule? Still 84.6%. So we added a filter that leaves out a lookalike rule when the right version exists.
+- **Result:** wrong rule in the top 5: from 84.6% to 0%. Recall: from 81.4% to 95.3% (43 questions).
+- **Say it in 30 seconds:** "RBI publishes nearly the same rule for each type of institution, so my RAG found the right paragraph in the wrong document. Labels fixed the first result, but when I measured all five results, 85% of those questions still had a wrong rule in them. A small filter brought that to zero. The lesson was that my first metric hid the problem."
+
+## Story 3: The rows that forgot their name
+
+- **Problem:** the table about failed payments has group titles: ATM, IMPS, UPI. Under each are rows such as "account debited, beneficiary not credited, T + 1 day". Our reader kept the rows but not their group. A row about UPI no longer said "UPI" anywhere.
+- **How we found it:** by reading the parsed text while writing test questions. No error, no failed test. The text only made no sense alone.
+- **Fix:** each row now repeats its group and its column names, so it can be understood alone. A test checks that the UPI and IMPS rows name their payment system.
+- **Result:** the example "My UPI transfer failed" finds the right row.
+- **Say it in 30 seconds:** "In RAG, a chunk is read alone. My table rows had lost their group title, so a UPI rule did not contain the word UPI. Nothing crashed. I found it by reading my own data, and now every row carries its context."
+
+## Story 4: The heading that leaked
+
+- **Problem:** the paragraph about Small Accounts had the heading "Digital KYC Process", which belongs to the paragraph before it. Headings are part of the search label, so the label was wrong.
+- **How we found it:** we printed paragraphs with their headings, and one pair did not fit together.
+- **Cause:** on RBI pages a heading looks the same whether it starts a new section or sits inside a paragraph.
+- **Fix:** wait and see what comes next. If a new numbered paragraph follows, the heading names a section. If plain text follows, it belongs to the current paragraph.
+- **Say it in 30 seconds:** "The same HTML meant two different things. I could not decide when I saw the heading, only one step later. So the parser now holds the heading until it sees what follows."
+
+## Story 5: Hybrid search made it worse
+
+- **Problem:** common advice says to combine search by meaning with search by words. We did, and recall fell from 95.3% to 81.4%.
+- **How we found it:** each change was measured alone.
+- **Tried:** Postgres' ranking does not know that "bank" is common and "crypto" is rare. We wrote BM25, which does, in SQL. Recall rose to 90.7%. With a low weight, 94.2%. Still not better than without it.
+- **Fix:** we left word search out. The code and the numbers stay in the repo.
+- **Say it in 30 seconds:** "Everybody recommends hybrid search, so I built it, and it made my results worse. In rules about banks, the word bank is everywhere. I tried proper BM25 and a lower weight, and it still did not win, so I removed it. I would test it again if users search for circular numbers."
+
+## Story 6: 100 percent was a warning
+
+- **Problem:** after adding labels, the search got 100% on the first test questions.
+- **What we did:** we did not celebrate. The questions used the same words as the rules. We added 18 questions the way people really talk: "The shop's card machine never printed a slip but my card was charged".
+- **Result:** 95.3%, with two real misses that we can show and explain.
+- **Also:** a check of the test questions found one that was wrong itself. We called it "unclear", but only one rule used the term, so it had a clear answer. We replaced it.
+- **Say it in 30 seconds:** "When my search scored 100%, I took it as a sign that my test was too easy. I added questions in everyday language, and it dropped to 95%. Now the number means something."
+
+## Story 7: The limit that could not work
+
+- **Problem:** how does the system know that the rules do not contain the answer? The obvious way is to refuse when the best match is not similar enough.
+- **How we found out:** we printed the best score for each question. An answerable one had 0.38. One without an answer had 0.78.
+- **Fix:** no limit. The model reads the text and must choose ANSWER, ASK or NOT_FOUND. Code then checks what it wrote.
+- **Say it in 30 seconds:** "I wanted to refuse below a similarity limit. Then I looked at the scores, and an unanswerable question scored twice as high as an answerable one. Similar topic does not mean it contains the answer."
