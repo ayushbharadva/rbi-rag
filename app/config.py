@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     embed_model: str = "qwen3-embedding:0.6b"
 
     questions_per_minute: int = 10  # for each visitor
-    proxies: int = 0  # servers between the visitor and this API that add an X-Forwarded-For entry
+    proxies: int = 0  # servers in front that ADD the visitor's address to X-Forwarded-For (Next.js does not)
     max_parallel: int = 4  # questions answered at the same moment
 
 

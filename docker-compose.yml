@@ -27,7 +27,9 @@ services:
     environment:
       DATABASE_URL: postgresql://rag:rag@db:5432/rag
       OLLAMA_URL: http://host.docker.internal:11434   # Ollama runs on the Mac itself: Docker cannot use the Mac's GPU
-      PROXIES: 1                                      # the web page is in front of the API
+      # How many servers in front of us ADD the visitor's address to X-Forwarded-For. Next.js does not: it only passes
+      # on what the visitor sent. So 0 here. On a public host, set it to 1: the host's own front server adds it.
+      PROXIES: ${PROXIES:-0}
     extra_hosts: ["host.docker.internal:host-gateway"]
     depends_on:
       db: {condition: service_healthy}

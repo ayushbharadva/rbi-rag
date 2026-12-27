@@ -72,10 +72,10 @@ def check_limit(visitor: str) -> None:
 
 
 def visitor(request: Request) -> str:
-    """Behind the web page, every request comes from the web server. The real address is in a header.
+    """Behind other servers, every request comes from the server in front. The real address is in a header.
 
-    Each proxy adds one address at the END of that header. Everything before our own proxies' entries was sent
-    by the visitor and can be made up, so we count from the end.
+    The front server of a public host adds the address at the END of that header. Everything before it was sent by
+    the visitor and can be made up, so we count from the end. Without such a server we do not read the header at all.
     """
     chain = [a.strip() for a in request.headers.get("x-forwarded-for", "").split(",") if a.strip()]
     if settings.proxies and len(chain) >= settings.proxies:

@@ -27,7 +27,7 @@ Words appear while the model writes, but we can only check a finished answer. So
 ## Protection
 | Risk | What we do |
 | --- | --- |
-| One visitor asks non-stop | 10 questions a minute for each visitor, also behind the web server (story 8) |
+| One visitor asks non-stop | 10 questions a minute for each visitor. Set `PROXIES=1` on a public host ([story 8](interview-stories.md)) |
 | Everybody asks at once | At most 4 at the same moment, then "please try again" |
 | The same question again | A saved answer. It is thrown away if the model, prompt, search or rules change |
 | Instructions hidden in a question | The prompt says to ignore them, and the checks still apply |
@@ -36,6 +36,7 @@ Words appear while the model writes, but we can only check a finished answer. So
 ## Tested by breaking it
 - **Database stopped:** the app says "The rule database is not available right now", and works again after a restart of the database, without restarting the app.
 - **Made-up number:** blocked.
+- **Made-up visitor address:** 12 questions with 12 false addresses. Number 11 and 12 are blocked.
 - **Model stopped:** says that the model is not available, and that this does not mean the rules have no answer.
 
 ## Web page (`web/`)

@@ -20,7 +20,7 @@ Each story has the same shape:
 | Tell me about a decision you changed | 1: The PDFs |
 | How do you know your tests are good? | 6: 100 percent was a warning |
 | How do you handle "I do not know"? | 7: The limit that could not work |
-| A bug that tests did not find? | 8: Everybody was the same visitor |
+| A bug that your tests did not find? | 8: The fix that passed its test and did not work |
 | Did you decide not to build something? | 9: The reranker we did not add |
 
 ---
@@ -81,13 +81,15 @@ Each story has the same shape:
 - **Fix:** no limit. The model reads the text and must choose ANSWER, ASK or NOT_FOUND. Code then checks what it wrote.
 - **Say it in 30 seconds:** "I wanted to refuse below a similarity limit. Then I looked at the scores, and an unanswerable question scored twice as high as an answerable one. Similar topic does not mean it contains the answer."
 
-## Story 8: Everybody was the same visitor
+## Story 8: The fix that passed its test and did not work
 
-- **Problem:** each visitor may ask 10 questions a minute. The API recognised visitors by their network address. But behind the web page, every request comes from the web server. So all people together would have shared one limit of 10.
-- **How we found it:** by reading the code again before putting it in Docker. On one computer with one user it looked perfect, and all tests passed.
-- **Fix:** read the visitor's address from the `X-Forwarded-For` header. That header is easy to fake: a visitor can send their own. Each server adds one address at the **end**, so we count from the end and ignore the rest.
-- **Result:** a test sends a made-up address in front and checks that it is ignored.
-- **Say it in 30 seconds:** "My rate limit worked in every test and would have failed with the second real user, because behind a proxy everyone has the same address. The obvious fix, trusting the first address in the header, is a security hole. So I only trust the part that my own proxy added."
+- **Problem:** each visitor may ask 10 questions a minute. The API recognised visitors by their network address. But behind the web page, every request comes from the web server, so all people together would have shared one limit.
+- **First fix, wrong:** read the visitor's address from the `X-Forwarded-For` header. We believed that Next.js adds it. The unit test passed, because the test was built on the same belief.
+- **How we found it:** a test with the real containers. We sent 11 questions, each with another made-up address. The last one had to be blocked. It was not.
+- **Cause:** we looked at what really arrives. Next.js adds nothing. It only passes on what the visitor sent. So the limit could be avoided with one line in the request.
+- **Fix:** a setting that says how many servers in front really add the address. It is 0 on our own computer, so the header is ignored. On a public host it is 1, and only the last address counts, because the host's own server wrote it.
+- **Result:** through the real containers, question 11 is blocked in both cases, and a second visitor can still ask.
+- **Say it in 30 seconds:** "I fixed a rate limit, my unit test was green, and it was still wrong. The test checked my assumption about the framework, not the framework. Only a test through the real containers showed that anyone could get around it with a fake header. Since then I test security limits from the outside, as an attacker would."
 
 ## Story 9: The reranker we did not add
 
