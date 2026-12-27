@@ -31,6 +31,7 @@ def test_a_good_answer_passes(model_says):
     "ANSWER\nEvery two years [7].",  # a source that does not exist
     "ANSWER\nEvery three years [1].",  # a number that is not in the source
     "Every two years [1].",  # not the format we asked for
+    "Ask your bank, it is every two years [1].",  # looks like ASK, but the model chose nothing
 ])
 def test_a_bad_answer_is_never_shown_as_an_answer(model_says, text):
     model_says(text)
@@ -45,8 +46,11 @@ def test_refusing_and_asking(model_says):
     assert answer.ask("How much?").text == "Do you mean a bank or an NBFC?"
 
 
-def test_the_status_word_is_never_streamed(model_says):
-    model_says("ANSWER\nEvery two years [1].")
+# The second one is what the real Qwen 3.5 writes. The pretend model never did, so 3 of its first 4 answers were lost.
+@pytest.mark.parametrize("start", ["ANSWER\n", "ANSWER - ", "**ANSWER:** ", "ANSWER — "])
+def test_the_status_word_is_understood_and_never_streamed(model_says, start):
+    model_says(start + "Every two years [1].")
+    assert answer.ask("How often?").status == "answer"
     shown = "".join(v for k, v in answer.respond("How often?") if k == "token")
     assert shown == "Every two years [1]."
 

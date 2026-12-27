@@ -21,6 +21,7 @@ Each story has the same shape:
 | How do you know your tests are good? | 6: 100 percent was a warning |
 | How do you handle "I do not know"? | 7: The limit that could not work |
 | A bug that your tests did not find? | 8: The fix that passed its test and did not work |
+| Tell me about moving from a mock to the real thing | 10: Right answers in the bin |
 | Did you decide not to build something? | 9: The reranker we did not add |
 
 ---
@@ -97,3 +98,12 @@ Each story has the same shape:
 - **What we did:** a reranker only changes the order of what was found. So we measured recall with 5 and with 10 chunks: 95.3% and 97.7%. From those 10, even a perfect reranker can win one question of 43.
 - **Fix:** no reranker. One model less to run and explain.
 - **Say it in 30 seconds:** "Before adding a reranker I measured its best possible result. It could only gain two points, so I skipped it. Measuring the upper limit first is cheaper than building."
+
+## Story 10: Right answers in the bin
+
+- **Problem:** the first time the real model (Qwen 3.5 9B) ran, the app rejected 3 of its first 4 answers: "the model did not follow the format".
+- **How we found it:** we printed the raw text of the model for 12 questions. The answers were fine. It wrote `ANSWER - The bank must...` on one line. Our code only accepted the word `ANSWER` alone on the first line.
+- **Cause:** our own prompt. It explains the words as `ANSWER - the sources answer the question`, and the model copied the dash. The pretend model in our tests always wrote the perfect format, because we wrote it.
+- **Fix:** the code now accepts the word with a line break, a dash or a colon after it. We did not make the prompt stricter: a small difference in form is easy for code and hard for a small model. The real Qwen format is now a test.
+- **Result:** the same questions pass, with checked citations.
+- **Say it in 30 seconds:** "With my mock model everything worked. With the real one, three of four answers were thrown away. The model was right, my parser was too strict, and my own prompt had taught it the format I rejected. A mock only behaves the way you imagine. Now I look at raw model output before I blame the model."

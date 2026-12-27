@@ -55,7 +55,7 @@ Each phase ends the same way: run it, test it, write the docs, log any story, co
 - Cut the text into chunks (small pieces) and store them with document name, institution type, chapter, paragraph and date.
 - **Done when:** all 19 are stored, running it twice creates no duplicates, and hand-checked paragraphs match the website.
 
-### Phase 2: Basic RAG, end to end
+### ✅ Phase 2: Basic RAG, end to end
 - The simplest version: turn the question into numbers (an embedding), find the closest chunks, let the local model answer.
 - **Done when:** a question in the terminal gets an answer. This is our **baseline**, the version that every improvement is compared with.
 
@@ -75,7 +75,7 @@ Each phase ends the same way: run it, test it, write the docs, log any story, co
 - **Done when:** answer scores are in and one model is chosen with numbers.
 - **Needs you:** mark about 25 answers right or wrong yourself. We use this to check whether the AI judge can be trusted.
 
-### Phase 6: The app
+### ✅ Phase 6: The app
 - FastAPI with streaming (words appear as they are written), follow-up questions, limits, saved answers and logs.
 - Next.js chat page that opens the source paragraph beside the answer.
 - **Done when:** the app starts with one Docker command (plus Ollama) and handles a stopped model or database without crashing.
