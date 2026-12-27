@@ -3,6 +3,7 @@
     uv run python -m evals.answers run   qwen3.5:9b            let a model answer the dev questions
     uv run python -m evals.answers judge qwen3.5:9b gemma4:12b let the other model judge those answers
     uv run python -m evals.answers table                       show all scores
+    uv run python -m evals.answers test-judge gemma4:12b       can this judge tell right from wrong?
 
 Add --held for the questions that were kept back.
 """
@@ -13,6 +14,7 @@ import statistics
 import sys
 from pathlib import Path
 
+from app import embed
 from app.answer import ask, source_text
 from app.check import citations
 from app.config import ROOT
@@ -44,6 +46,7 @@ def write(path: Path, rows: dict) -> None:
 def run(model: str, split: str) -> None:
     path = file_for(model, split)
     rows = read(path)
+    embed._saved = dict  # the questions have saved embeddings; real users do not, so the time must include them
     ask("warm up", model=model)  # loading the model must not count as answering time
     for q in questions(split):
         if q["id"] in rows:
@@ -60,6 +63,41 @@ def run(model: str, split: str) -> None:
         print(f"{q['id']:13} {r.status:12} {sum(r.ms.values()) / 1000:5.1f}s  {r.text[:110]!r}", flush=True)
 
 
+def verdict(question: str, right: str, answer: str, by: str) -> bool:
+    answer = re.sub(r"\s*\[[\d, ]+\]", "", answer)  # citations are scored by code, not by the judge
+    text = f"Question: {question}\nCorrect answer: {right}\nStudent's answer: {answer}"
+    reply = stream([{"role": "system", "content": JUDGE}, {"role": "user", "content": text}], by, limit=10).text().strip().upper()
+    if not reply.startswith(("CORRECT", "WRONG")):
+        raise ValueError(f"The judge {by} did not follow its instructions: {reply!r}")
+    return reply.startswith("CORRECT")
+
+
+def with_wrong_number(text: str) -> str | None:
+    """The same answer with one number changed, or None if it has no number."""
+    words = {"one": "four", "two": "five", "three": "seven", "five": "two", "six": "nine", "seven": "three", "ten": "forty"}
+    found = re.search(r"\d+|\b(" + "|".join(words) + r")\b", text, re.IGNORECASE)
+    if not found:
+        return None
+    old = found.group()
+    new = str(int(old) * 3 + 1) if old.isdigit() else words[old.lower()]
+    return text[: found.start()] + new + text[found.end():]
+
+
+def test_judge(by: str) -> None:
+    """Right answers must pass, and the same answers with one wrong number must fail."""
+    accepted, caught, missed = [], [], []
+    for q in questions("dev"):
+        wrong = with_wrong_number(q["answer"]) if EXPECTED[q["type"]] == "answer" else None
+        if not wrong:
+            continue
+        accepted.append(verdict(q["question"], q["answer"], q["answer"], by))
+        caught.append(not verdict(q["question"], q["answer"], wrong, by))
+        if not caught[-1]:
+            missed.append(f"  missed: {wrong!r} instead of {q['answer']!r}")
+    print(f"{by}: accepted {sum(accepted)} of {len(accepted)} right answers, caught {sum(caught)} of {len(caught)} wrong numbers")
+    print("\n".join(missed))
+
+
 def judge(model: str, by: str, split: str) -> None:
     path = file_for(model, split)
     rows = read(path)
@@ -67,9 +105,7 @@ def judge(model: str, by: str, split: str) -> None:
         row = rows.get(q["id"])
         if not row or row["status"] != "answer" or EXPECTED[q["type"]] != "answer" or row.get("judge", {}).get("by") == by:
             continue
-        text = f"Question: {q['question']}\nCorrect answer: {q['answer']}\nStudent's answer: {re.sub(r'\[[\d, ]+\]', '', row['text'])}"
-        verdict = stream([{"role": "system", "content": JUDGE}, {"role": "user", "content": text}], by, limit=10).text().strip().upper()
-        row["judge"] = {"by": by, "correct": verdict.startswith("CORRECT")}
+        row["judge"] = {"by": by, "correct": verdict(q["question"], q["answer"], row["text"], by)}
         write(path, rows)
         if not row["judge"]["correct"]:
             print(f"WRONG {q['id']}: {row['text'][:200]!r}\n      expected: {q['answer']!r}", flush=True)
@@ -113,6 +149,8 @@ if __name__ == "__main__":
             run(model, split)
         case ["judge", model, by]:
             judge(model, by, split)
+        case ["test-judge", by]:
+            test_judge(by)
         case ["table"]:
             table(split)
         case _:
