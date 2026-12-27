@@ -1,0 +1,21 @@
+# Start:  docker compose up -d --wait      Stop: docker compose down   (never add -v: it deletes the data)
+name: rbi-rag
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    container_name: rbi-rag-db
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag          # only reachable from this computer
+      POSTGRES_DB: rag
+    ports: ["127.0.0.1:5434:5432"]    # 5432 and 5433 belong to other projects
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_interval: 1s
+      start_period: 20s
+volumes:
+  db:

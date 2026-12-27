@@ -1,0 +1,21 @@
+[
+ {"rbi_id": 13141, "short": "KYC Directions", "topic": "kyc", "institution": "commercial_bank", "applies_to": "Commercial Banks"},
+ {"rbi_id": 12943, "short": "KYC Directions", "topic": "kyc", "institution": "nbfc", "applies_to": "NBFCs"},
+ {"rbi_id": 13109, "short": "KYC Directions", "topic": "kyc", "institution": "small_finance_bank", "applies_to": "Small Finance Banks"},
+ {"rbi_id": 13090, "short": "KYC Directions", "topic": "kyc", "institution": "payments_bank", "applies_to": "Payments Banks"},
+ {"rbi_id": 13155, "short": "Credit and Debit Card Directions", "topic": "cards", "institution": "commercial_bank", "applies_to": "Commercial Banks"},
+ {"rbi_id": 12956, "short": "Credit Card Directions", "topic": "cards", "institution": "nbfc", "applies_to": "NBFCs"},
+ {"rbi_id": 13642, "short": "Digital Payment Security Directions", "topic": "payment_security", "institution": "commercial_bank", "applies_to": "Commercial Banks"},
+ {"rbi_id": 13591, "short": "Digital Payment Security Directions", "topic": "payment_security", "institution": "nbfc", "applies_to": "NBFCs"},
+ {"rbi_id": 13751, "short": "Cyber Resilience Directions", "topic": "payment_security", "institution": "payment_operator", "applies_to": "Non-bank Payment System Operators"},
+ {"rbi_id": 13139, "short": "Outsourcing Directions", "topic": "outsourcing", "institution": "commercial_bank", "applies_to": "Commercial Banks"},
+ {"rbi_id": 12941, "short": "Outsourcing Directions", "topic": "outsourcing", "institution": "nbfc", "applies_to": "NBFCs"},
+ {"rbi_id": 13641, "short": "Fraud Risk Directions", "topic": "fraud", "institution": "commercial_bank", "applies_to": "Commercial Banks"},
+ {"rbi_id": 13590, "short": "Fraud Risk Directions", "topic": "fraud", "institution": "nbfc", "applies_to": "NBFCs"},
+ {"rbi_id": 13807, "short": "Digital Payments Customer Protection Directions", "topic": "customer_protection", "institution": "all", "applies_to": "All payment system participants"},
+ {"rbi_id": 13760, "short": "Card Transaction Directions", "topic": "card_transactions", "institution": "all", "applies_to": "All payment system participants"},
+ {"rbi_id": 13374, "short": "E-mandate Framework", "topic": "e_mandate", "institution": "all", "applies_to": "All payment system participants"},
+ {"rbi_id": 12898, "short": "Authentication Directions", "topic": "authentication", "institution": "all", "applies_to": "All payment system participants"},
+ {"rbi_id": 12896, "short": "Payment Aggregator Directions", "topic": "payment_aggregator", "institution": "payment_aggregator", "applies_to": "Payment Aggregators"},
+ {"rbi_id": 12156, "short": "Prepaid Payment Instrument Directions", "topic": "ppi", "institution": "ppi_issuer", "applies_to": "Prepaid Payment Instrument issuers"}
+]

@@ -1,0 +1,221 @@
+"""Turns a saved RBI web page into a list of numbered paragraphs.
+
+RBI pages are flat: headings, paragraphs and tables follow each other without nesting.
+So we walk through them in order and remember which chapter and paragraph we are in.
+"""
+
+import itertools
+import re
+from dataclasses import dataclass, field
+
+from bs4 import BeautifulSoup, Tag
+
+CHAPTER = re.compile(r"^(chapter|section)\s+[IVXLC]+\b", re.IGNORECASE)
+APPENDIX = re.compile(r"^(annex(ure)?|appendix|schedule|form)\b[\s\-–:]*([\dA-Z]{0,3})\b", re.IGNORECASE)
+NUMBERED = re.compile(r"^(\d{1,3})([A-Z]?)\.(?!\d)\s*")  # "42. Updation", but not "4.2 Limits"
+LETTERED = re.compile(r"^([A-Z])\.\s+")  # "F. Relaxation in requirement"
+
+
+@dataclass
+class Paragraph:
+    number: str  # "42", "F", "Annex-1 / 3", or "Introduction"
+    chapter: str = ""
+    heading: str = ""
+    lines: list[str] = field(default_factory=list)
+
+    @property
+    def text(self) -> str:
+        return "\n".join(self.lines)
+
+
+@dataclass
+class Document:
+    title: str
+    issued_on: str
+    paragraphs: list[Paragraph]
+
+
+def clean(text: str) -> str:
+    text = re.sub(r"\s+", " ", text.replace("\xa0", " ")).strip()
+    return re.sub(r"\s+([,.;:)])", r"\1", text)
+
+
+def text_of(tag: Tag) -> str:
+    return clean(tag.get_text(" "))
+
+
+def is_all_bold(tag: Tag, text: str) -> bool:
+    """Some pages mark a heading on the text inside the paragraph, not on the paragraph."""
+    return len(text) < 200 and text == clean(" ".join(text_of(s) for s in tag.select("span.head")))
+
+
+def list_marker(li: Tag) -> str:
+    """RBI often leaves "(a)" to the browser. We need it in the text, for citations."""
+    parent = li.parent
+    if parent.name != "ol":
+        return "-"
+    start = int(parent.get("start") or 1)
+    n = start + parent.find_all("li", recursive=False).index(li)
+    kind = parent.get("type") or "1"
+    if kind in "aA":
+        letter = chr(ord("a") + (n - 1) % 26)
+        return f"({letter if kind == 'a' else letter.upper()})"
+    if kind in "iI":
+        roman, left = "", n
+        for value, sign in [(50, "l"), (40, "xl"), (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i")]:
+            while left >= value:
+                roman, left = roman + sign, left - value
+        return f"({roman if kind == 'i' else roman.upper()})"
+    return f"({n})"
+
+
+def table_rows(table: Tag) -> list[list[str]]:
+    """Reads a table and repeats merged cells, so every row makes sense alone."""
+    grid: list[list[str]] = []
+    carried: dict[int, tuple[int, str]] = {}  # column -> (rows left, text)
+    for tr in table.find_all("tr"):
+        row: list[str] = []
+        cells = iter(tr.find_all(["td", "th"], recursive=False))
+        while True:
+            col = len(row)
+            if col in carried:
+                left, value = carried.pop(col)
+                row.append(value)
+                if left > 1:
+                    carried[col] = (left - 1, value)
+                continue
+            cell = next(cells, None)
+            if cell is None:
+                break
+            value = text_of(cell)
+            for _ in range(int(cell.get("colspan") or 1)):
+                if int(cell.get("rowspan") or 1) > 1:
+                    carried[len(row)] = (int(cell["rowspan"]) - 1, value)
+                row.append(value)
+        if any(row):
+            grid.append(row)
+    return grid
+
+
+def table_lines(table: Tag) -> list[str]:
+    """One line per row: "Incident: ATM failed; Timeline: T+5 days"."""
+    lines, header = [], None
+    for row in table_rows(table):
+        if len(set(row)) == 1:  # one cell across the whole table: a caption or a group title
+            lines.append(row[0])
+        elif header is None:
+            header = row
+        elif len(row) == len(header):
+            lines.append("; ".join(f"{h}: {v}" if h else v for h, v in zip(header, row) if v))
+        else:
+            lines.append("; ".join(v for v in row if v))
+    if header and not lines:
+        lines.append("; ".join(header))
+    return lines
+
+
+def blocks(content: Tag):
+    """Every heading, paragraph, list item and table, in reading order, each only once."""
+    for tag in content.find_all(["p", "li", "table"]):
+        holder = tag.find_parent(["table", "li", "p"])
+        if holder is not content:
+            continue
+        yield tag
+
+
+def parse(html: str) -> Document:
+    soup = BeautifulSoup(html, "lxml")
+    content = soup.select_one("#annual table.td")
+    if content is None:
+        raise ValueError("This does not look like an RBI Master Direction page")
+    title = text_of(soup.select("#annual td.tableheader")[1])
+    for sup in content.find_all("sup"):  # footnote numbers would read like part of a sentence
+        if re.fullmatch(r"\W*\d+\W*", sup.get_text()):
+            sup.decompose()
+
+    items = list(blocks(content))
+    texts = [text_of(t) for t in items]
+    date = next((m.group(0) for t in texts[:4] if (m := re.search(r"[A-Z][a-z]+ \d{1,2}, \d{4}", t))), "")
+
+    # Skip the covering letter and the table of contents. The letter has its own "2." and "3.".
+    begin = 0
+    for i, (tag, text) in enumerate(zip(items, texts)):
+        if text.startswith("Yours faithfully"):
+            begin = max(begin, i + 2)
+        if tag.name == "table" and re.match(r"(table of contents|index)\b", text, re.IGNORECASE):
+            begin = max(begin, i + 1)
+    items, texts = items[begin:], texts[begin:]
+
+    has_numbers = sum(bool(NUMBERED.match(t)) for t in texts) >= 5
+
+    paragraphs: list[Paragraph] = []
+    chapter = heading = prefix = ""
+    last_number = 0
+    current: Paragraph | None = None
+
+    def start(number: str, own_heading: str = "") -> Paragraph:
+        if number == "Introduction" and paragraphs and not prefix:
+            number = f"{chapter.split(' – ')[0].split(' - ')[0]} / Introduction"  # keeps numbers unique
+        p = Paragraph(f"{prefix} / {number}" if prefix else number, chapter, own_heading or heading)
+        paragraphs.append(p)
+        return p
+
+    for tag, text in zip(items, texts):
+        classes = tag.get("class") or []
+        is_heading = tag.name == "p" and ("head" in classes or is_all_bold(tag, text))
+        if not text or text.startswith("Encl.") or text == title:
+            continue
+        if "footnote" in classes:
+            if not paragraphs or paragraphs[-1].number != "Footnotes":
+                chapter, heading, prefix, current = "", "", "", None
+                current = start("Footnotes", "Footnotes")
+            current.lines.append(text)
+            continue
+        if tag.name == "table":
+            current = current or start("Introduction")
+            current.lines += table_lines(tag)
+            continue
+
+        if is_heading and CHAPTER.match(text):
+            chapter, heading, current = text, "", None
+            continue
+        if is_heading and (m := APPENDIX.match(text)) and len(text) < 120:
+            prefix = clean(f"{m.group(1).title()} {m.group(3)}")
+            chapter, heading, current, last_number = text, "", None, 0
+            continue
+
+        m = NUMBERED.match(text)
+        # Only accept a number that continues the count. Others are lists inside a paragraph.
+        if m and has_numbers and tag.name == "p" and last_number <= int(m[1]) <= last_number + 3 \
+                and (int(m[1]) > last_number or m[2]):
+            last_number = int(m[1])
+            rest = text[m.end():]
+            title_in_text = is_heading or (tag.find(class_="head") and text_of(tag.find(class_="head")) == rest)
+            if is_heading or title_in_text:
+                heading = rest
+            current = start(m[1] + m[2])
+            current.lines.append(rest)
+            continue
+        if is_heading and not has_numbers and (m := LETTERED.match(text)):
+            heading = text[m.end():]
+            current = start(m[1])
+            current.lines.append(heading)
+            continue
+        if is_heading:
+            if chapter and not heading and current is None and re.fullmatch(CHAPTER, chapter):
+                chapter = f"{chapter} – {text}"  # "Chapter I" and its name on two lines
+                continue
+            heading = text
+            if current is not None:
+                current.lines.append(text)
+            continue
+
+        if current is None:
+            current = start("Introduction")
+        current.lines.append(f"{list_marker(tag)} {text}" if tag.name == "li" else text)
+
+    # A heading that was followed by a new paragraph belongs to that one, not to the one before.
+    for p, following in itertools.pairwise(paragraphs):
+        while p.lines and len(p.lines) > 1 and p.lines[-1] == following.heading:
+            p.lines.pop()
+    return Document(title, date, [p for p in paragraphs if p.lines])
