@@ -1,0 +1,30 @@
+{
+ "lookalike-04": {
+  "gemma4:12b": false,
+  "qwen3.5:9b": false
+ },
+ "direct-11": {
+  "gemma4:12b": false,
+  "qwen3.5:9b": false
+ },
+ "direct-20": {
+  "gemma4:12b": false,
+  "qwen3.5:9b": false
+ },
+ "lookalike-11": {
+  "gemma4:12b": true,
+  "qwen3.5:9b": true
+ },
+ "direct-22": {
+  "gemma4:12b": false,
+  "qwen3.5:9b": false
+ },
+ "hard-05": {
+  "gemma4:12b": false,
+  "qwen3.5:9b": false
+ },
+ "direct-13": {
+  "gemma4:12b": false,
+  "qwen3.5:9b": false
+ }
+}

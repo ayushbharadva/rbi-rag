@@ -65,10 +65,12 @@ Qwen talked too much, and became more careful. Gemma was too careful, and answer
 ### Can we trust the judge?
 Each model judges the other one, never itself. First we tested the judges with 34 right answers, and the same 34 answers with one number changed. Both judges accepted all right ones and caught all wrong numbers.
 
-**That test is easy.** It does not check a wrong condition or a wrong institution. So:
+**That test is easy.** It does not check a wrong condition. So we wrote 7 harder wrong answers by hand: the number is right, but the condition or the meaning is not. Each judge caught 6 of 7, and both missed the same one. So a judge can be too kind when only a condition is wrong.
+
+What else we did:
 - Claude read all 66 answers that the judge marked, next to the right ones, and found no wrong fact.
 - One judgement on the first prompt looks too strict: "must inform you and wait 30 days before closing" was marked wrong.
-- Neither replaces a person. Ayush's own marks are the real test.
+- Neither replaces a person. Ayush marks 25 answers with `uv run python -m evals.label`. The 7 wrong ones are hidden among them. Without them, a judge that always says "right" would look perfect.
 
 ### Mistakes that both models make
 | Question | What happens |
